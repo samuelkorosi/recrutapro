@@ -1,0 +1,303 @@
+/* ==========================================================================
+   RecrutaPro v3 — Estilos Complementares ao Tailwind CSS
+   Troque data-theme no <html> para testar paletas:
+   - sem atributo / "executivo" (padrão recomendado: Azul/Sky sóbrio + Emerald)
+   - "cyan"    (visual v2 original dosado)
+   - "grafite" (chumbo quente + champagne/âmbar discreto)
+   ========================================================================== */
+
+:root,
+:root[data-theme="executivo"] {
+    --rp-bg: #070b14;
+    --rp-bg-rgb: 7 11 20;
+    --rp-surface: #0d1424;
+    --rp-surface-rgb: 13 20 36;
+    --rp-surface-elevated-rgb: 18 27 46;
+    --rp-border: rgba(148, 163, 184, 0.16);
+    /* Canais RGB usados pelo tailwind.config (suporta opacidade /15, /50 etc.) */
+    --rp-accent-200: 186 230 253;
+    /* sky-200 */
+    --rp-accent-300: 125 211 252;
+    /* sky-300 */
+    --rp-accent-400: 56 189 248;
+    /* sky-400 */
+    --rp-accent-500: 14 165 233;
+    /* sky-500 */
+    --rp-accent-950: 8 47 73;
+    /* sky-950 */
+    --rp-emerald: #34d399;
+}
+
+:root[data-theme="cyan"] {
+    --rp-bg: #020617;
+    --rp-bg-rgb: 2 6 23;
+    --rp-surface: #0b1220;
+    --rp-surface-rgb: 11 18 32;
+    --rp-surface-elevated-rgb: 16 25 44;
+    --rp-border: rgba(148, 163, 184, 0.14);
+    --rp-accent-200: 165 243 252;
+    /* cyan-200 */
+    --rp-accent-300: 103 232 249;
+    /* cyan-300 */
+    --rp-accent-400: 34 211 238;
+    /* cyan-400 */
+    --rp-accent-500: 6 182 212;
+    /* cyan-500 */
+    --rp-accent-950: 8 51 68;
+    /* cyan-950 */
+    --rp-emerald: #34d399;
+}
+
+:root[data-theme="grafite"] {
+    --rp-bg: #0b0c10;
+    --rp-bg-rgb: 11 12 16;
+    --rp-surface: #13151b;
+    --rp-surface-rgb: 19 21 27;
+    --rp-surface-elevated-rgb: 27 30 39;
+    --rp-border: rgba(212, 212, 216, 0.14);
+    --rp-accent-200: 243 223 177;
+    /* champagne suave */
+    --rp-accent-300: 234 205 142;
+    /* champagne claro */
+    --rp-accent-400: 212 168 83;
+    /* champagne/âmbar sóbrio */
+    --rp-accent-500: 184 139 58;
+    --rp-accent-950: 45 33 15;
+    --rp-emerald: #34d399;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    background-color: var(--rp-bg);
+    color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+body {
+    background-color: var(--rp-bg);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+    background-color: rgb(var(--rp-accent-400) / 0.25);
+    color: #f8fafc;
+}
+
+/* Header único: integrado no topo da moldura e "pill" sólido ao rolar */
+#site-header-inner {
+    transition:
+        background-color 0.28s ease,
+        border-color 0.28s ease,
+        box-shadow 0.28s ease,
+        padding 0.28s ease,
+        max-width 0.28s ease;
+}
+
+#site-header.is-scrolled #site-header-inner {
+    max-width: 66rem;
+    padding-top: 0.625rem;
+    padding-bottom: 0.625rem;
+    /* background-color: rgb(var(--rp-bg-rgb) / 0.88); */
+    background-color: rgb(var(--rp-surface-rgb) / 0.94);
+    border-color: var(--rp-border);
+    box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+/* Indicador discreto de link ativo */
+[data-nav-link] {
+    position: relative;
+}
+
+[data-nav-link]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    height: 1.5px;
+    border-radius: 9999px;
+    background-color: rgb(var(--rp-accent-400));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.22s ease;
+}
+
+[data-nav-link].is-active::after,
+[data-nav-link]:hover::after {
+    transform: scaleX(1);
+}
+
+[data-nav-link].is-active {
+    color: rgb(var(--rp-accent-300));
+}
+
+/* Hero container com gradiente que acompanha o tema ativo */
+.hero-frame {
+    background:
+        radial-gradient(ellipse 75% 48% at 50% 0%, rgb(var(--rp-accent-500) / 0.14), transparent 72%),
+        linear-gradient(180deg, rgb(var(--rp-surface-elevated-rgb)) 0%, var(--rp-surface) 48%, var(--rp-bg) 100%);
+}
+
+/* Pattern arquitetônico sutil da Hero */
+.hero-grid-pattern {
+    background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 38%, #000 35%, transparent 100%);
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 38%, #000 35%, transparent 100%);
+}
+
+.hero-dot-pattern {
+    background-image: radial-gradient(rgb(var(--rp-accent-400) / 0.16) 1px, transparent 1px);
+    background-size: 28px 28px;
+    -webkit-mask-image: radial-gradient(ellipse 68% 58% at 50% 32%, #000 10%, transparent 90%);
+    mask-image: radial-gradient(ellipse 68% 58% at 50% 32%, #000 10%, transparent 90%);
+}
+
+.surface-grid-subtle {
+    background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+/* Reveal abaixo da dobra (sem will-change permanente e visível sem JS) */
+.reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (scripting: none) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Transição do painel de Shortlist */
+@keyframes panelFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.panel-animate {
+    animation: panelFadeIn 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Pulso sutil no indicador ao vivo */
+@keyframes softPulse {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.45;
+        transform: scale(1.25);
+    }
+}
+
+.live-dot::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 9999px;
+    border: 1px solid rgba(52, 211, 153, 0.55);
+    animation: softPulse 2.4s ease-in-out infinite;
+}
+
+/* FAQ nativo (<details>) */
+details>summary {
+    list-style: none;
+}
+
+details>summary::-webkit-details-marker {
+    display: none;
+}
+
+details[open] .faq-chevron {
+    transform: rotate(180deg);
+}
+
+/* Modais nativos <dialog> */
+dialog::backdrop {
+    background-color: rgba(2, 6, 23, 0.82);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+dialog[open] {
+    animation: panelFadeIn 0.2s ease-out;
+}
+
+/* Drawer mobile: oculto de acessibilidade e foco quando fechado */
+#mobile-drawer[aria-hidden="true"] {
+    visibility: hidden;
+    pointer-events: none;
+}
+
+#mobile-drawer[aria-hidden="false"] {
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* Foco visível acessível */
+:focus-visible {
+    outline: 2px solid rgb(var(--rp-accent-400));
+    outline-offset: 2px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+.testimonial-card {
+    transition: opacity 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+}
+
+.testimonial-card.is-hidden {
+    display: none;
+}

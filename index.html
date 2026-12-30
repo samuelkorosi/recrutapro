@@ -1,284 +1,2155 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR" data-theme="executivo">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RecrutaPRO - Seu RH Especializado</title>
-    <link rel="icon" type="image/x-icon" href="./assets/favicon.ico">
-    <link rel="stylesheet" href="swiper-bundle.min.css">
-    <link rel="stylesheet" href="style.css">
+    <title>RecrutaPro — Headhunting B2B com Verificação Inteligente</title>
+    <meta name="description"
+        content="Consultoria B2B de headhunting e seleção especializada. Busca ativa, camada de verificação anti-fraude com IA e curadoria conduzida por especialistas reais em conformidade com a LGPD.">
+    <meta name="theme-color" content="#070b14">
+
+    <!-- Open Graph / Compartilhamento -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="RecrutaPro — Headhunting B2B com Verificação Inteligente">
+    <meta property="og:description"
+        content="Encontramos e validamos os finalistas certos antes da primeira entrevista. Busca ativa + IA anti-fraude + curadoria humana.">
+    <meta property="og:url" content="https://samuelkorosi.github.io/recrutapro/">
+    <meta property="og:image" content="https://samuelkorosi.github.io/recrutapro/assets/images/og-recrutapro.jpeg">
+
+    <!-- Favicon SVG inline (alinhado ao tema padrão executivo) -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070b14'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%2338bdf8' stroke-width='2.5' stroke-dasharray='42 16'/%3E%3Ccircle cx='16' cy='16' r='3.2' fill='%2334d399'/%3E%3C/svg%3E">
+
+    <!-- Tipografia (Plus Jakarta Sans + Inter + JetBrains Mono) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@400;700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Julius+Sans+One&display=swap" rel="stylesheet">
-    <script src="https://kit.fontawesome.com/3ea9fe1b2a.js" crossorigin="anonymous"></script>
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <!-- Compilar o CSS final via Tailwind CLI ou Vite. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+                    },
+                    colors: {
+                        surface: {
+                            950: 'rgb(var(--rp-bg-rgb, 7 11 20) / <alpha-value>)',
+                            900: 'rgb(var(--rp-surface-rgb, 13 20 36) / <alpha-value>)',
+                            850: 'rgb(var(--rp-surface-elevated-rgb, 18 27 46) / <alpha-value>)',
+                        },
+                        accent: {
+                            200: 'rgb(var(--rp-accent-200, 186 230 253) / <alpha-value>)',
+                            300: 'rgb(var(--rp-accent-300, 125 211 252) / <alpha-value>)',
+                            400: 'rgb(var(--rp-accent-400, 56 189 248) / <alpha-value>)',
+                            500: 'rgb(var(--rp-accent-500, 14 165 233) / <alpha-value>)',
+                            950: 'rgb(var(--rp-accent-950, 8 47 73) / <alpha-value>)',
+                        },
+                    },
+                    boxShadow: {
+                        'glow-accent': '0 0 60px -15px rgb(var(--rp-accent-400, 56 189 248) / 0.24)',
+                    },
+                },
+            },
+        };
+    </script>
+
+    <link rel="stylesheet" href="./styles.css">
 </head>
 
-<body>
-    <header class="hero">
-        <div class="hero-content">
-            <img src="./assets/RecrutaPro_lg.png" alt="RecrutaPro" id="logo" width="300px">
-            <h1>A solução ideal para seu recrutamento e seleção!</h1>
-            <p>A <span class="alternates s-color">Recruta</span><span class="mont">Pro</span> ajuda empresas a encontrar
-                os candidatos ideais de forma rápida e eficiente.</p>
-            <button type="button" class="btn-primary">Fale com uma especialista</button>
+<body class="bg-surface-950 text-slate-100 font-sans antialiased overflow-x-clip">
+    <!-- Skip link para acessibilidade -->
+    <a href="#conteudo-principal"
+        class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:bg-accent-400 focus:text-surface-950 focus:font-semibold focus:px-4 focus:py-2 focus:rounded-full">
+        Ir para o conteúdo principal
+    </a>
+
+    <!-- HEADER ÚNICO (integrado ao topo da Hero e transformado em pill ao rolar) -->
+    <header id="site-header" class="fixed top-0 inset-x-0 z-40 px-4 sm:px-7 pt-4 sm:pt-6 pointer-events-none">
+        <div id="site-header-inner"
+            class="pointer-events-auto max-w-7xl mx-auto rounded-full border border-transparent px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+            <a href="#inicio" class="inline-flex items-center gap-2.5 group shrink-0"
+                aria-label="RecrutaPro — Voltar ao topo">
+                <svg class="w-8 h-8 shrink-0 text-accent-400 transition-transform duration-300 group-hover:rotate-12"
+                    viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                    <rect width="32" height="32" rx="9" fill="var(--rp-surface, #0d1424)" stroke="#1e293b" />
+                    <circle cx="16" cy="16" r="8.2" stroke="currentColor" stroke-width="2" stroke-dasharray="38 14"
+                        stroke-linecap="round" />
+                    <circle cx="16" cy="16" r="2.8" fill="#34d399" />
+                </svg>
+                <span class="font-display text-lg sm:text-xl tracking-tight leading-none">
+                    <span class="font-normal text-accent-400">Recruta</span><span
+                        class="font-bold text-white">Pro</span>
+                </span>
+            </a>
+
+            <nav aria-label="Navegação principal" class="hidden lg:flex items-center gap-6 text-sm font-medium">
+                <a href="#metodologia" data-nav-link
+                    class="text-slate-300 hover:text-white transition-colors">Processo</a>
+                <a href="#shortlist" data-nav-link
+                    class="text-slate-300 hover:text-white transition-colors">Shortlist</a>
+                <a href="#antifraude" data-nav-link
+                    class="text-slate-300 hover:text-white transition-colors">Diferenciais</a>
+                <a href="#modalidades" data-nav-link
+                    class="text-slate-300 hover:text-white transition-colors">Modalidades</a>
+                <a href="#equipe" data-nav-link class="text-slate-300 hover:text-white transition-colors">Equipe</a>
+                <a href="#duvidas" data-nav-link class="text-slate-300 hover:text-white transition-colors">Dúvidas</a>
+            </nav>
+
+            <div class="flex items-center gap-2.5 shrink-0">
+                <button type="button" data-open-dialog="modal-candidato"
+                    class="hidden sm:inline-flex items-center text-xs sm:text-sm font-medium text-slate-300 hover:text-white border border-white/10 hover:border-white/25 bg-surface-950/45 px-4 py-2 rounded-full transition-colors">
+                    Sou candidato
+                </button>
+                <a href="#contato"
+                    class="hidden sm:inline-flex items-center gap-1.5 bg-accent-400 hover:bg-accent-300 text-surface-950 font-semibold text-xs sm:text-sm px-4 sm:px-5 py-2 rounded-full transition-colors">
+                    <span>Falar com a equipe</span>
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="7" y1="17" x2="17" y2="7" />
+                        <polyline points="7 7 17 7 17 17" />
+                    </svg>
+                </a>
+                <button type="button" data-open-menu aria-expanded="false" aria-controls="mobile-drawer"
+                    aria-label="Abrir menu"
+                    class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-white/15 bg-surface-950/70 text-slate-100 hover:border-accent-400/60 transition-colors">
+                    <svg class="w-[18px] h-[18px]" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <line x1="4" y1="7" x2="20" y2="7" />
+                        <line x1="4" y1="12" x2="20" y2="12" />
+                        <line x1="4" y1="17" x2="20" y2="17" />
+                    </svg>
+                </button>
+            </div>
         </div>
     </header>
-    <main>
-        <section id="beneficios">
-            <div class="container-header">
-                <h2>Porque escolher a <span class="alternates">Recruta</span><span class="mont">Pro</span>?</h2>
-                <p>Nós entendemos que o processo de recrutamento deve ser rápido, eficaz e sem complicações. Descubra o
-                    que torna a RecrutaPro a escolha certa para sua empresa.</p>
+
+    <!-- Drawer Mobile (mesmos 6 links do header principal) -->
+    <div id="mobile-drawer-backdrop" class="fixed inset-0 z-50 bg-surface-950/75 backdrop-blur-sm hidden lg:hidden">
+    </div>
+    <aside id="mobile-drawer" aria-label="Menu mobile" aria-hidden="true" inert
+        class="fixed top-0 right-0 z-50 h-full w-80 max-w-[85vw] bg-surface-950 border-l border-slate-800 translate-x-full transition-transform duration-300 ease-out flex flex-col justify-between p-6 lg:hidden">
+        <div>
+            <div class="flex items-center justify-between pb-6 border-b border-slate-800/90">
+                <span class="font-display text-lg tracking-tight">
+                    <span class="font-normal text-accent-400">Recruta</span><span
+                        class="font-bold text-white">Pro</span>
+                </span>
+                <button type="button" data-close-menu aria-label="Fechar menu"
+                    class="w-9 h-9 rounded-full border border-slate-800 bg-surface-900 flex items-center justify-center text-slate-300 hover:text-white hover:border-slate-700">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
             </div>
 
-            <div class="beneficios-list">
-                <div class="beneficio">
-                    <div class="container">
-                        <h3>Processo ágil e eficiente</h3>
-                        <i class="fa-solid fa-gauge-high"></i>
-                    </div>
-                    <p>Garantimos um processo rápido, sem perder a qualidade na seleção.</p>
+            <nav aria-label="Links do menu mobile" class="mt-6 flex flex-col gap-1.5 text-sm font-medium">
+                <a href="#metodologia"
+                    class="px-3.5 py-2.5 rounded-xl text-slate-200 hover:bg-surface-900 hover:text-accent-300 transition-colors">Processo</a>
+                <a href="#shortlist"
+                    class="px-3.5 py-2.5 rounded-xl text-slate-200 hover:bg-surface-900 hover:text-accent-300 transition-colors">Shortlist</a>
+                <a href="#antifraude"
+                    class="px-3.5 py-2.5 rounded-xl text-slate-200 hover:bg-surface-900 hover:text-accent-300 transition-colors">Diferenciais</a>
+                <a href="#modalidades"
+                    class="px-3.5 py-2.5 rounded-xl text-slate-200 hover:bg-surface-900 hover:text-accent-300 transition-colors">Modalidades</a>
+                <a href="#equipe"
+                    class="px-3.5 py-2.5 rounded-xl text-slate-200 hover:bg-surface-900 hover:text-accent-300 transition-colors">Equipe</a>
+                <a href="#duvidas"
+                    class="px-3.5 py-2.5 rounded-xl text-slate-200 hover:bg-surface-900 hover:text-accent-300 transition-colors">Dúvidas</a>
+            </nav>
+        </div>
+
+        <div class="pt-6 border-t border-slate-800/90 space-y-2.5">
+            <a href="#contato"
+                class="w-full inline-flex items-center justify-center gap-2 bg-accent-400 hover:bg-accent-300 text-surface-950 font-semibold text-sm px-5 py-3 rounded-full transition-colors">
+                Falar com a equipe
+            </a>
+            <button type="button" data-open-dialog="modal-candidato"
+                class="w-full inline-flex items-center justify-center gap-2 border border-slate-700 bg-surface-900 hover:border-slate-600 text-slate-200 font-medium text-sm px-5 py-2.5 rounded-full transition-colors">
+                Sou candidato
+            </button>
+        </div>
+    </aside>
+
+    <main id="conteudo-principal">
+        <div id="inicio" class="pt-3 sm:pt-5 pb-4 px-4 sm:px-6 lg:px-8">
+            <section aria-label="Apresentação"
+                class="hero-frame relative isolate overflow-hidden rounded-[1.75rem] sm:rounded-[2.5rem] border border-slate-800/90 max-w-7xl mx-auto shadow-2xl shadow-black/50 pt-24 sm:pt-28 lg:pt-32">
+                <!-- Camadas decorativas de fundo -->
+                <div class="hero-grid-pattern absolute inset-0 z-0 pointer-events-none" aria-hidden="true"></div>
+                <div class="hero-dot-pattern absolute inset-0 z-0 opacity-70 pointer-events-none" aria-hidden="true">
                 </div>
-                <div class="beneficio">
-                    <div class="container">
-                        <h3>Tecnologia de ponta</h3>
-                        <i class="fa-solid fa-hexagon-nodes"></i>
+
+                <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[780px] h-[420px] rounded-full bg-accent-500/[0.12] blur-[110px] z-0 pointer-events-none"
+                    aria-hidden="true"></div>
+                <div class="absolute bottom-0 right-1/4 w-[360px] h-[240px] rounded-full bg-emerald-500/[0.06] blur-[95px] z-0 pointer-events-none"
+                    aria-hidden="true"></div>
+
+                <!-- Órbita / anéis concêntricos sutis em SVG (acompanha o tema via currentColor) -->
+                <svg class="absolute inset-x-0 top-12 mx-auto w-[960px] max-w-none h-[560px] text-accent-400/[0.09] z-0 pointer-events-none"
+                    viewBox="0 0 960 560" fill="none" aria-hidden="true">
+                    <circle cx="480" cy="270" r="190" stroke="currentColor" stroke-width="1" />
+                    <circle cx="480" cy="270" r="300" stroke="currentColor" stroke-width="1" stroke-dasharray="6 10" />
+                    <circle cx="480" cy="270" r="420" stroke="currentColor" stroke-width="1" stroke-opacity="0.6" />
+                    <circle cx="670" cy="270" r="4" fill="rgb(var(--rp-accent-400, 56 189 248))" fill-opacity="0.55" />
+                    <circle cx="290" cy="140" r="3" fill="#34d399" fill-opacity="0.55" />
+                    <circle cx="715" cy="410" r="3" fill="rgb(var(--rp-accent-400, 56 189 248))" fill-opacity="0.4" />
+                </svg>
+
+                <!-- Centro tipográfico da Hero -->
+                <div
+                    class="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 pt-6 sm:pt-10 lg:pt-14 pb-12 sm:pb-16 text-center">
+                    <div
+                        class="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-surface-950/60 backdrop-blur-md px-4 py-1.5 mb-7">
+                        <span class="relative w-2 h-2 shrink-0 rounded-full bg-emerald-400 live-dot"
+                            aria-hidden="true"></span>
+                        <span class="font-mono text-[10px] sm:text-xs tracking-[0.14em] uppercase text-slate-300">
+                            Headhunting B2B · IA Verificada + Curadoria Humana
+                        </span>
                     </div>
-                    <p>Garantimos um processo rápido, sem perder a qualidade na seleção.</p>
+
+                    <h1
+                        class="font-display text-3xl sm:text-5xl lg:text-[3.75rem] font-bold text-white leading-[1.09] tracking-[-0.03em] text-balance">
+                        O talento certo para sua empresa,
+                        <span
+                            class="text-transparent bg-clip-text bg-gradient-to-r from-accent-200 via-accent-300 to-emerald-300">
+                            validado antes
+                        </span>
+                        da primeira entrevista.
+                    </h1>
+
+                    <p class="mt-6 text-slate-300/90 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
+                        Consultoria de headhunting para posições estratégicas, técnicas e de liderança. Combinamos busca
+                        ativa, verificação anti-fraude com IA e entrevistas conduzidas por especialistas reais.
+                    </p>
+
+                    <!-- CTAs com destinos fiéis ao rótulo -->
+                    <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                        <a href="#metodologia"
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 group">
+                            <span
+                                class="w-full inline-flex items-center justify-center bg-accent-400 group-hover:bg-accent-300 text-surface-950 font-semibold text-sm sm:text-base px-7 py-3.5 rounded-full transition-colors">
+                                Ver como funciona
+                            </span>
+                        </a>
+
+                        <a href="#contato"
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-white/15 hover:border-accent-400/50 bg-surface-950/45 hover:bg-surface-900/70 text-slate-100 font-medium text-sm sm:text-base px-7 py-3.5 rounded-full transition-colors">
+                            Falar com a equipe
+                        </a>
+                    </div>
+
+                    <!-- Micro linha de escopo -->
+                    <p
+                        class="mt-8 font-mono text-[11px] text-slate-400 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5">
+                        <span class="inline-flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5 text-emerald-400" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                <path d="m9 12 2 2 4-4" />
+                            </svg>
+                            Compliance LGPD
+                        </span>
+                        <span class="text-slate-700" aria-hidden="true">•</span>
+                        <span>Taubaté &amp; Vale do Paraíba</span>
+                        <span class="text-slate-700" aria-hidden="true">•</span>
+                        <span>Vagas presenciais, híbridas e remotas Brasil</span>
+                    </p>
                 </div>
-                <div class="beneficio">
-                    <div class="container">
-                        <h3>Candidatos qualificados</h3>
-                        <i class="fa-solid fa-people-group"></i>
-                    </div>
-                    <p>Conectamos você aos profissionais mais preparados para o seu negócio.</p>
-                </div>
-            </div>
-        </section>
 
-        <section id="equipe">
-            <div class="container">
-                <h2>Equipe <span class="alternates">Recruta</span><span class="mont">Pro</span></h2>
-                <div class="equipe-list">
-                    <div class="equipe">
-                        <img src="./assets/joana.jpeg" alt="Foto da Joana">
-                        <div class="info">
-                            <h2 class="nome">Joana Medeiros</h2>
-                            <h3 class="cargo">Gerente de Recrutamento</h3>
-                            <p class="descricao">Experiência em grandes processos seletivos para empresas de diversos
-                                setores.</p>
+                <!-- Faixa estática de síntese -->
+                <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-8 pb-6 sm:pb-9">
+                    <div
+                        class="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/10 rounded-2xl border border-white/10 bg-surface-950/55 backdrop-blur-md">
+                        <div class="px-5 py-4 text-center sm:text-left">
+                            <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-accent-300">Escopo</p>
+                            <p class="text-sm font-medium text-slate-100 mt-1">Posições técnicas, estratégicas e
+                                liderança</p>
                         </div>
-                    </div>
-                    <div class="equipe">
-                        <img src="./assets/carla.jpeg" alt="">
-                        <div class="info">
-                            <h2 class="nome">Carla Souza</h2>
-                            <h3 class="cargo">Consultora de RH</h3>
-                            <p class="descricao">Especialista em entender as necessidades específicas de cada cliente e
-                                indicar os melhores perfis.</p>
+                        <div class="px-5 py-4 text-center sm:text-left">
+                            <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-emerald-300">Entrega</p>
+                            <p class="text-sm font-medium text-slate-100 mt-1">3 a 5 finalistas comparáveis por vaga</p>
                         </div>
-                    </div>
-                    <div class="equipe">
-                        <img src="./assets/maria.jpeg" alt="">
-                        <div class="info">
-                            <h2 class="nome">Maria Oliveira</h2>
-                            <h3 class="cargo">Especialista em Seleção</h3>
-                            <p class="descricao">Foco na seleção assertiva de candidatos para os processos mais
-                                exigentes.</p>
-                        </div>
-                    </div>
-                    <div class="equipe">
-                        <img src="./assets/ana.jpeg" alt="">
-                        <div class="info">
-                            <h2 class="nome">Ana Pereira</h2>
-                            <h3 class="cargo">Assistente de Recrutamento</h3>
-                            <p class="descricao">Responsável pelo apoio no agendamento de entrevistas e processos
-                                administrativos.</p>
+                        <div class="px-5 py-4 text-center sm:text-left">
+                            <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-400">Segurança</p>
+                            <p class="text-sm font-medium text-slate-100 mt-1">Garantia contratual de reposição (90
+                                dias)</p>
                         </div>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
+        </div>
 
-        <section id="como-funciona">
-            <div class="container">
-                <h2>Como funciona?</h2>
-                <div class="steps">
-                    <div class="step">
-                        <div class="number">1</div>
-                        <h3>Cadastro da vaga</h3>
-                        <p>Publique a vaga com os detalhes necessários.</p>
-                    </div>
-                    <div class="step">
-                        <div class="number">2</div>
-                        <h3>Análise de candidatos</h3>
-                        <p>Nossa equipe faz uma triagem inicial para encontrar os melhores candidatos.</p>
-                    </div>
-                    <div class="step">
-                        <div class="number">3</div>
-                        <h3>Entrevista e seleção</h3>
-                        <p>Realizamos entrevistas e selecionamos os profissionais mais adequados.</p>
-                    </div>
+        <!-- 2. EMPRESAS CLIENTES + INDICADORES (credibilidade antes do processo) -->
+        <section aria-label="Empresas e indicadores" class="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 reveal">
+            <div
+                class="max-w-7xl mx-auto rounded-[2rem] border border-slate-800/80 bg-surface-900/50 px-6 sm:px-10 py-10 sm:py-12">
+                <p class="text-center font-mono text-[11px] uppercase tracking-[0.18em] text-slate-400 mb-8">
+                    Empresas e indicadores fictícios deste case demonstrativo
+                </p>
+
+                <!-- Faixa monocromática de logos B2B -->
+                <div
+                    class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 sm:gap-8 items-center justify-items-center pb-10 border-b border-slate-800/80">
+                    <span
+                        class="font-display font-bold text-lg tracking-tight text-slate-400 hover:text-white transition-colors select-none">
+                        K&amp;K <span class="font-normal text-slate-500">Consultoria</span>
+                    </span>
+                    <span
+                        class="font-display font-extrabold text-lg tracking-wider uppercase text-slate-400 hover:text-white transition-colors select-none inline-flex items-center gap-2">
+                        <svg class="w-4 h-4 text-accent-400/75" viewBox="0 0 24 24" fill="currentColor"
+                            aria-hidden="true">
+                            <path d="M12 2L2 19h20L12 2zm0 4.8L18.4 17H5.6L12 6.8z" />
+                        </svg>
+                        CL Logistics
+                    </span>
+                    <span
+                        class="font-mono font-semibold text-base tracking-tight text-slate-400 hover:text-white transition-colors select-none">
+                        TechSolutions<span class="text-accent-400">_</span>
+                    </span>
+                    <span
+                        class="font-display font-semibold text-lg tracking-tight text-slate-400 hover:text-white transition-colors select-none">
+                        Vetor<span class="font-light text-slate-500">Indústria</span>
+                    </span>
+                    <span
+                        class="col-span-2 sm:col-span-1 font-display font-bold text-lg tracking-tight text-slate-400 hover:text-white transition-colors select-none inline-flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400/75" aria-hidden="true"></span>
+                        AliançaSaúde
+                    </span>
                 </div>
-            </div>
-            <div class="cta">
-                <button type="button" class="btn-primary">Cadastre sua vaga agora</button>
-            </div>
-        </section>
 
-        <section id="depoimentos">
-            <h2>O que nossos clientes dizem</h2>
-            <div class="depoimentos mySwiper">
-                <div class="container swiper-wrapper">
-
-                    <div class="depoimento swiper-slide">
-                        <i class="fa-solid fa-quote-left"></i>
-                        <p class="texto">"A RecrutaPro foi essencial para encontrar o candidato certo para nossa equipe.
-                            O
-                            processo foi rápido e sem complicação!"</p>
-                        <div class="person">
-                            <img src="./assets/ceo.jpeg" alt="João Silva">
-                            <div class="info-person">
-                                <p class="nome-person">João Silva</p>
-                                <p class="func-person">CEO da Empresa CL Logistics</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="depoimento swiper-slide">
-                        <i class="fa-solid fa-quote-left"></i>
-                        <p class="texto">"Foi um prazer ser recrutada pela RecrutaPro. O processo de seleção foi
-                            transparente e eficiente!"</p>
-                        <div class="person">
-                            <img src="./assets/dev-front.jpeg" alt="Aline Takahashi">
-                            <div class="info-person">
-                                <p class="nome-person">Aline Takahashi</p>
-                                <p class="func-person">Candidata Selecionada</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="depoimento swiper-slide">
-                        <i class="fa-solid fa-quote-left"></i>
-                        <p class="texto">"A RecrutaPro facilitou nosso processo de seleção e nos ajudou a encontrar
-                            rapidamente o candidato perfeito. A eficiência e a atenção aos detalhes foram
-                            impressionantes!"
+                <!-- 4 Indicadores objetivos com unidade padronizada (dias úteis) -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 pt-10">
+                    <div>
+                        <p class="font-display text-3xl sm:text-4xl font-bold text-white tabular-nums tracking-tight">
+                            7–12 <span class="text-accent-400 text-xl sm:text-2xl font-semibold">dias úteis</span>
                         </p>
-                        <div class="person">
-                            <img src="./assets/diretora-ti.jpeg" alt="Carla Almeida">
-                            <div class="info-person">
-                                <p class="nome-person">Carla Almeida</p>
-                                <p class="func-person">Diretor de TI da TechSolutions</p>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed">
+                            Prazo médio até a 1ª shortlist verificada (vagas confidenciais levam mais)
+                        </p>
+                    </div>
+                    <div>
+                        <p class="font-display text-3xl sm:text-4xl font-bold text-white tabular-nums tracking-tight">
+                            3 a 5
+                        </p>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed">
+                            Finalistas auditados e entrevistados por posição
+                        </p>
+                    </div>
+                    <div>
+                        <p class="font-display text-3xl sm:text-4xl font-bold text-white tabular-nums tracking-tight">
+                            94<span class="text-emerald-400 text-2xl sm:text-3xl font-semibold">%</span>
+                        </p>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed">
+                            Taxa de retenção após os primeiros 90 dias
+                        </p>
+                    </div>
+                    <div>
+                        <p class="font-display text-3xl sm:text-4xl font-bold text-white tabular-nums tracking-tight">
+                            90 <span class="text-accent-400 text-xl sm:text-2xl font-semibold">dias</span>
+                        </p>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed">
+                            Garantia contratual de reposição sem custo extra
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. COMO FUNCIONA (explicação ANTES da shortlist interativa) -->
+        <section id="metodologia" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 reveal">
+            <div
+                class="max-w-7xl mx-auto rounded-[2rem] border border-slate-800/80 bg-gradient-to-b from-surface-900/80 to-surface-950 p-6 sm:p-10 lg:p-12">
+                <div class="max-w-2xl mb-12">
+                    <span
+                        class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-accent-300 bg-accent-400/10 border border-accent-400/20 px-3.5 py-1 rounded-full mb-4">
+                        Como funciona
+                    </span>
+                    <h2 class="font-display text-2xl sm:text-4xl font-bold text-white tracking-tight">
+                        Um processo claro do alinhamento até os primeiros 90 dias
+                    </h2>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-5">
+                    <div class="rounded-2xl border border-slate-800/90 bg-surface-950/65 p-6">
+                        <span
+                            class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-accent-400/10 border border-accent-400/30 font-mono text-sm font-semibold text-accent-300 mb-5">01</span>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">Diagnóstico e perfil</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Conversa objetiva com a liderança para mapear desafios reais da cadeira, cultura do time,
+                            faixa salarial e critérios obrigatórios.
+                        </p>
+                    </div>
+
+                    <div class="rounded-2xl border border-slate-800/90 bg-surface-950/65 p-6">
+                        <span
+                            class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-accent-400/10 border border-accent-400/30 font-mono text-sm font-semibold text-accent-300 mb-5">02</span>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">Hunting e checagem</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Busca ativa direcionada, abordagem consultiva e aplicação da camada de IA para validar
+                            coerência de histórico e integridade.
+                        </p>
+                    </div>
+
+                    <div
+                        class="rounded-2xl border border-emerald-400/30 bg-surface-950/75 p-6 flex flex-col justify-between">
+                        <div>
+                            <span
+                                class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-emerald-400/10 border border-emerald-400/30 font-mono text-sm font-semibold text-emerald-300 mb-5">03</span>
+                            <h3 class="font-display text-lg font-bold text-white mb-2">Shortlist verificada</h3>
+                            <p class="text-sm text-slate-400 leading-relaxed">
+                                Apresentamos de 3 a 5 finalistas já entrevistados pelas nossas especialistas, com
+                                parecer
+                                técnico, fit cultural e alinhamento financeiro.
+                            </p>
+                        </div>
+                        <a href="#shortlist"
+                            class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300 hover:text-emerald-200 transition-colors">
+                            <span>Ver exemplo abaixo</span>
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="12" y1="5" x2="12" y2="19" />
+                                <polyline points="19 12 12 19 5 12" />
+                            </svg>
+                        </a>
+                    </div>
+
+                    <div class="rounded-2xl border border-slate-800/90 bg-surface-950/65 p-6">
+                        <span
+                            class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-accent-400/10 border border-accent-400/30 font-mono text-sm font-semibold text-accent-300 mb-5">04</span>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">Oferta e garantia</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Apoio na negociação da proposta, acompanhamento de onboarding e garantia de reposição caso
+                            haja saída em até 90 dias.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. PAINEL INTERATIVO: SHORTLIST ANONIMIZADA (3 finalistas DA MESMA VAGA) -->
+        <section id="shortlist" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 reveal">
+            <div class="max-w-7xl mx-auto">
+                <div class="max-w-3xl mx-auto text-center mb-12">
+                    <span
+                        class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-accent-300 bg-accent-400/10 border border-accent-400/20 px-3.5 py-1 rounded-full mb-4">
+                        Etapa 03 na prática
+                    </span>
+                    <h2 class="font-display text-2xl sm:text-4xl font-bold text-white tracking-tight">
+                        Menos volume de currículos. Uma <span class="text-accent-300">shortlist auditada</span> para
+                        decidir.
+                    </h2>
+                    <p class="mt-4 text-slate-400 text-sm sm:text-base leading-relaxed">
+                        Em vez de encaminhar dezenas de PDFs sem filtro, entregamos de 3 a 5 finalistas comparáveis para
+                        a mesma posição. Explore abaixo uma vaga demonstrativa de <strong
+                            class="text-slate-200 font-medium">Tech Lead Fullstack (Remoto)</strong>.
+                    </p>
+                </div>
+
+                <!-- Container do painel interativo -->
+                <div
+                    class="rounded-[2rem] border border-slate-800/90 bg-surface-900/80 p-4 sm:p-6 lg:p-8 shadow-2xl shadow-black/40">
+                    <!-- Barra superior estilo console B2B -->
+                    <div
+                        class="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-slate-800/80">
+                        <div class="flex items-center gap-2.5">
+                            <span class="flex gap-1.5" aria-hidden="true">
+                                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+                            </span>
+                            <span class="font-mono text-xs text-slate-300 ml-2">
+                                vaga-rp-2026-042 <span class="text-slate-600">/</span> Tech Lead Fullstack · Remoto
+                            </span>
+                        </div>
+                        <span
+                            class="inline-flex items-center gap-1.5 font-mono text-[11px] text-emerald-300 bg-emerald-400/10 border border-emerald-400/20 px-3 py-1 rounded-full">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
+                            3 de 3 finalistas verificados
+                        </span>
+                    </div>
+
+                    <div class="grid lg:grid-cols-12 gap-6 items-start">
+                        <!-- Lista de tabs (SOMENTE role="tab" dentro de role="tablist") -->
+                        <div class="lg:col-span-4 space-y-3">
+                            <div class="flex flex-col gap-3" role="tablist"
+                                aria-label="Finalistas da vaga Tech Lead Fullstack">
+                                <button id="tab-rp084" type="button" role="tab" aria-selected="true" tabindex="0"
+                                    aria-controls="shortlist-detail" data-shortlist-tab="rp084"
+                                    class="text-left rounded-2xl border border-accent-400/55 bg-slate-800/90 shadow-lg shadow-black/30 p-4 transition-all hover:border-accent-400/65">
+                                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                                        <span class="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                                            Finalista #01 · RP-084
+                                        </span>
+                                        <span class="font-mono text-[11px] font-semibold text-accent-300 tabular-nums">
+                                            94% match
+                                        </span>
+                                    </div>
+                                    <p class="font-display font-semibold text-base text-white">9 anos · .NET, TS &amp;
+                                        Azure</p>
+                                    <p class="text-xs text-slate-400 mt-1 tabular-nums">
+                                        R$ 19k–22k PJ · Aviso de 20 dias
+                                    </p>
+                                </button>
+
+                                <button id="tab-rp087" type="button" role="tab" aria-selected="false" tabindex="-1"
+                                    aria-controls="shortlist-detail" data-shortlist-tab="rp087"
+                                    class="text-left rounded-2xl border border-slate-800/80 bg-surface-950/45 p-4 transition-all hover:border-slate-700">
+                                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                                        <span class="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                                            Finalista #02 · RP-087
+                                        </span>
+                                        <span class="font-mono text-[11px] font-semibold text-accent-300 tabular-nums">
+                                            91% match
+                                        </span>
+                                    </div>
+                                    <p class="font-display font-semibold text-base text-white">7 anos · .NET, React
+                                        &amp; AWS</p>
+                                    <p class="text-xs text-slate-400 mt-1 tabular-nums">
+                                        R$ 17k–19,5k PJ · Início em 10 dias
+                                    </p>
+                                </button>
+
+                                <button id="tab-rp092" type="button" role="tab" aria-selected="false" tabindex="-1"
+                                    aria-controls="shortlist-detail" data-shortlist-tab="rp092"
+                                    class="text-left rounded-2xl border border-slate-800/80 bg-surface-950/45 p-4 transition-all hover:border-slate-700">
+                                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                                        <span class="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                                            Finalista #03 · RP-092
+                                        </span>
+                                        <span class="font-mono text-[11px] font-semibold text-accent-300 tabular-nums">
+                                            88% match
+                                        </span>
+                                    </div>
+                                    <p class="font-display font-semibold text-base text-white">11 anos · C#/.NET, Node
+                                        &amp; K8s</p>
+                                    <p class="text-xs text-slate-400 mt-1 tabular-nums">
+                                        R$ 21k–23,5k PJ · Aviso de 30 dias
+                                    </p>
+                                </button>
+                            </div>
+
+                            <!-- Aviso fora de role="tablist" para acessibilidade -->
+                            <p class="px-1 text-[11px] text-slate-400 leading-relaxed">
+                                Exemplo ilustrativo. Dados pessoais só são abertos à empresa contratante após
+                                interesse no avanço do perfil (LGPD).
+                            </p>
+                        </div>
+
+                        <!-- Detalhe dinâmico com perfil padrão pré-renderizado no HTML -->
+                        <div id="shortlist-detail" role="tabpanel" aria-labelledby="tab-rp084"
+                            class="lg:col-span-8 rounded-2xl border border-slate-800/90 bg-surface-950/50 p-5 sm:p-6 min-h-[380px]">
+                            <div
+                                class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-slate-800/80">
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                                        <span
+                                            class="font-mono text-[11px] font-medium text-accent-300 bg-accent-400/10 border border-accent-400/20 px-2.5 py-0.5 rounded-full">RP-2026-084</span>
+                                        <span
+                                            class="inline-flex items-center gap-1.5 font-mono text-[11px] text-emerald-300 bg-emerald-400/10 border border-emerald-400/20 px-2.5 py-0.5 rounded-full">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"
+                                                aria-hidden="true"></span>
+                                            Shortlist verificada
+                                        </span>
+                                    </div>
+                                    <h3 class="font-display text-xl sm:text-2xl font-bold text-white tracking-tight">
+                                        Finalista #01 · Tech Lead Fullstack</h3>
+                                    <p class="text-sm text-slate-400 mt-0.5">Vaga RP-2026-042 · Foco em .NET, TypeScript
+                                        &amp; Azure</p>
+                                </div>
+
+                                <div
+                                    class="flex items-center gap-3 bg-surface-950/70 border border-slate-800 rounded-2xl px-4 py-2.5">
+                                    <div class="text-right">
+                                        <p class="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                                            Aderência</p>
+                                        <p class="font-display text-xl font-bold text-accent-300 tabular-nums">94%</p>
+                                    </div>
+                                    <div class="h-8 w-px bg-slate-800" aria-hidden="true"></div>
+                                    <div>
+                                        <p class="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                                            Entrevista</p>
+                                        <p class="font-display text-base font-semibold text-white tabular-nums">9,4 / 10
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div
+                                class="grid grid-cols-2 sm:grid-cols-4 gap-3 py-4 border-b border-slate-800/80 text-xs">
+                                <div>
+                                    <span
+                                        class="block font-mono text-[10px] uppercase tracking-wider text-slate-500">Modelo</span>
+                                    <span class="text-slate-200 font-medium mt-0.5 block">Remoto · Brasil</span>
+                                </div>
+                                <div>
+                                    <span
+                                        class="block font-mono text-[10px] uppercase tracking-wider text-slate-500">Experiência</span>
+                                    <span class="text-slate-200 font-medium mt-0.5 block tabular-nums">9 anos de
+                                        exp.</span>
+                                </div>
+                                <div>
+                                    <span
+                                        class="block font-mono text-[10px] uppercase tracking-wider text-slate-500">Pretensão</span>
+                                    <span class="text-slate-200 font-medium mt-0.5 block tabular-nums">R$ 19k – 22k
+                                        (PJ)</span>
+                                </div>
+                                <div>
+                                    <span
+                                        class="block font-mono text-[10px] uppercase tracking-wider text-slate-500">Disponibilidade</span>
+                                    <span class="text-slate-200 font-medium mt-0.5 block">Aviso de 20 dias</span>
+                                </div>
+                            </div>
+
+                            <div
+                                class="mt-4 rounded-xl border border-accent-400/20 bg-accent-400/[0.06] px-3.5 py-2.5 flex flex-wrap items-center gap-2 text-xs">
+                                <span
+                                    class="font-mono text-[10px] uppercase tracking-wider text-accent-300 font-semibold">Diferencial
+                                    na comparação:</span>
+                                <span class="text-slate-200">Liderança técnica de squad (8 pessoas) e migração de
+                                    legado</span>
+                            </div>
+
+                            <div class="py-5">
+                                <p class="font-mono text-[11px] uppercase tracking-wider text-slate-400 mb-3">Auditoria
+                                    de integridade (IA + revisão humana)</p>
+                                <div class="grid sm:grid-cols-2 gap-3">
+                                    <div class="rounded-xl border border-slate-800/90 bg-surface-950/60 p-3.5">
+                                        <div class="flex items-center justify-between gap-2 mb-1">
+                                            <span class="text-xs font-semibold text-slate-100">Identidade &amp;
+                                                vínculos</span>
+                                            <span
+                                                class="inline-flex items-center gap-1 font-mono text-[10px] font-medium uppercase tracking-wide text-emerald-400 bg-emerald-400/10 border border-emerald-400/20 px-2 py-0.5 rounded-full shrink-0">
+                                                <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none"
+                                                    stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                                                    stroke-linejoin="round" aria-hidden="true">
+                                                    <polyline points="20 6 9 17 4 12" />
+                                                </svg>
+                                                OK
+                                            </span>
+                                        </div>
+                                        <p class="text-xs text-slate-400 leading-relaxed">Dados, histórico profissional
+                                            e perfis públicos consistentes.</p>
+                                    </div>
+                                    <div class="rounded-xl border border-slate-800/90 bg-surface-950/60 p-3.5">
+                                        <div class="flex items-center justify-between gap-2 mb-1">
+                                            <span class="text-xs font-semibold text-slate-100">Coerência de
+                                                carreira</span>
+                                            <span
+                                                class="inline-flex items-center gap-1 font-mono text-[10px] font-medium uppercase tracking-wide text-emerald-400 bg-emerald-400/10 border border-emerald-400/20 px-2 py-0.5 rounded-full shrink-0">
+                                                <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none"
+                                                    stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                                                    stroke-linejoin="round" aria-hidden="true">
+                                                    <polyline points="20 6 9 17 4 12" />
+                                                </svg>
+                                                OK
+                                            </span>
+                                        </div>
+                                        <p class="text-xs text-slate-400 leading-relaxed">Datas de saída e escopo
+                                            confirmados em 2 referências diretas.</p>
+                                    </div>
+                                    <div class="rounded-xl border border-slate-800/90 bg-surface-950/60 p-3.5">
+                                        <div class="flex items-center justify-between gap-2 mb-1">
+                                            <span class="text-xs font-semibold text-slate-100">Autoria técnica &amp;
+                                                live</span>
+                                            <span
+                                                class="inline-flex items-center gap-1 font-mono text-[10px] font-medium uppercase tracking-wide text-emerald-400 bg-emerald-400/10 border border-emerald-400/20 px-2 py-0.5 rounded-full shrink-0">
+                                                <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none"
+                                                    stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                                                    stroke-linejoin="round" aria-hidden="true">
+                                                    <polyline points="20 6 9 17 4 12" />
+                                                </svg>
+                                                OK
+                                            </span>
+                                        </div>
+                                        <p class="text-xs text-slate-400 leading-relaxed">Code review ao vivo sem
+                                            indícios de cola ou assistência externa.</p>
+                                    </div>
+                                    <div class="rounded-xl border border-slate-800/90 bg-surface-950/60 p-3.5">
+                                        <div class="flex items-center justify-between gap-2 mb-1">
+                                            <span class="text-xs font-semibold text-slate-100">Fit cultural &amp;
+                                                motivação</span>
+                                            <span
+                                                class="inline-flex items-center gap-1 font-mono text-[10px] font-medium uppercase tracking-wide text-emerald-400 bg-emerald-400/10 border border-emerald-400/20 px-2 py-0.5 rounded-full shrink-0">
+                                                <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none"
+                                                    stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                                                    stroke-linejoin="round" aria-hidden="true">
+                                                    <polyline points="20 6 9 17 4 12" />
+                                                </svg>
+                                                OK
+                                            </span>
+                                        </div>
+                                        <p class="text-xs text-slate-400 leading-relaxed">Busca autonomia técnica e
+                                            estabilidade — aderente ao momento do cliente.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div
+                                class="rounded-2xl bg-surface-950/75 border border-slate-800/90 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <div class="space-y-1.5 max-w-xl">
+                                    <p class="font-mono text-[10px] uppercase tracking-wider text-accent-300">Parecer da
+                                        especialista</p>
+                                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">"Profissional em
+                                        atuação estável, abordado via busca ativa. Histórico consistente em migrações de
+                                        sistemas críticos em nuvem Azure e mentoria técnica de squads de 8 pessoas."</p>
+                                </div>
+                                <a href="#equipe"
+                                    class="shrink-0 flex items-center gap-2.5 group rounded-xl p-1.5 -m-1.5 hover:bg-slate-900 transition-colors">
+                                    <span
+                                        class="w-9 h-9 rounded-full border bg-accent-500/15 text-accent-300 border-accent-400/25 flex items-center justify-center font-display font-bold text-xs">CS</span>
+                                    <div class="text-left">
+                                        <span
+                                            class="block text-xs font-semibold text-white group-hover:text-accent-300 transition-colors">Carla
+                                            Souza</span>
+                                        <span class="block text-[11px] text-slate-400">Headhunter Sênior · Tech &amp;
+                                            Dados</span>
+                                    </div>
+                                </a>
                             </div>
                         </div>
                     </div>
+
+                    <!-- Resumo comparativo rápido dos 3 finalistas da mesma vaga -->
+                    <div class="mt-6 pt-5 border-t border-slate-800/80 grid sm:grid-cols-3 gap-3 text-xs">
+                        <div class="rounded-xl bg-surface-950/45 border border-slate-800/70 px-4 py-3">
+                            <p class="font-mono text-[10px] uppercase tracking-wider text-accent-300">RP-084 ·
+                                Equilíbrio</p>
+                            <p class="text-slate-300 mt-1">Mais forte em gestão de squad (8 devs) e migração de legado.
+                            </p>
+                        </div>
+                        <div class="rounded-xl bg-surface-950/45 border border-slate-800/70 px-4 py-3">
+                            <p class="font-mono text-[10px] uppercase tracking-wider text-emerald-300">RP-087 ·
+                                Velocidade</p>
+                            <p class="text-slate-300 mt-1">Início em 10 dias e menor faixa de investimento mensal.</p>
+                        </div>
+                        <div class="rounded-xl bg-surface-950/45 border border-slate-800/70 px-4 py-3">
+                            <p class="font-mono text-[10px] uppercase tracking-wider text-slate-300">RP-092 ·
+                                Profundidade</p>
+                            <p class="text-slate-300 mt-1">11 anos e foco pesado em arquitetura distribuída e escala.
+                            </p>
+                        </div>
+                    </div>
                 </div>
-                <div class="swiper-button-next nav-btn"></div>
-                <div class="swiper-button-prev nav-btn"></div>
-                <div class="swiper-pagination"></div>
             </div>
         </section>
 
-        <section id="clientes">
-            <h2>Nossos clientes</h2>
-            <div class="container">
-                <div class="cliente">
-                    <span class="kk">K&K Consultoria</span>
+        <!-- 5. DIFERENCIAIS & IA ANTI-FRAUDE -->
+        <section id="antifraude" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 reveal">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+                    <div class="max-w-2xl">
+                        <span
+                            class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-accent-300 bg-accent-400/10 border border-accent-400/20 px-3.5 py-1 rounded-full mb-4">
+                            Tecnologia com critério
+                        </span>
+                        <h2 class="font-display text-2xl sm:text-4xl font-bold text-white tracking-tight">
+                            Por que escolher a <span class="font-normal text-accent-400">Recruta</span><span
+                                class="font-bold text-white">Pro</span>?
+                        </h2>
+                    </div>
+                    <p class="text-slate-400 text-sm sm:text-base max-w-md leading-relaxed">
+                        Contratar errado custa meses de operação. Unimos hunting humano à verificação inteligente para
+                        reduzir ruído, currículos inflados e riscos em processos remotos.
+                    </p>
                 </div>
-                <div class="cliente">
-                    <span class="petvet">PetVet</span>
+
+                <div class="grid md:grid-cols-3 gap-5 sm:gap-6">
+                    <!-- Card 1: Busca Ativa -->
+                    <article
+                        class="group rounded-[1.75rem] border border-slate-800/90 bg-surface-900/70 p-6 sm:p-7 flex flex-col justify-between transition-all hover:border-slate-700">
+                        <div>
+                            <div class="flex items-center justify-between gap-3 mb-5">
+                                <span
+                                    class="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-300 bg-slate-800/90 border border-slate-700/80 px-3 py-1 rounded-full">
+                                    Busca Ativa
+                                </span>
+                                <a href="#modalidades" aria-label="Ver modalidades de hunting"
+                                    class="w-9 h-9 rounded-full border border-slate-700 bg-surface-950/60 flex items-center justify-center text-slate-300 group-hover:text-accent-300 group-hover:border-accent-400/50 transition-colors">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <line x1="7" y1="17" x2="17" y2="7" />
+                                        <polyline points="7 7 17 7 17 17" />
+                                    </svg>
+                                </a>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-white tracking-tight">Talentos que não estão
+                                no portal</h3>
+                            <p class="mt-3 text-sm text-slate-400 leading-relaxed">
+                                Mapeamos profissionais ativos no mercado e conduzimos abordagens individuais e
+                                confidenciais — sem depender apenas de quem se inscreve em anúncios.
+                            </p>
+                        </div>
+
+                        <div class="mt-8 rounded-2xl border border-slate-800/80 bg-surface-950/75 p-4 overflow-hidden">
+                            <svg class="w-full h-28" viewBox="0 0 260 110" fill="none" aria-hidden="true">
+                                <circle cx="130" cy="55" r="46" stroke="#1e293b" stroke-width="1"
+                                    stroke-dasharray="4 4" />
+                                <circle cx="130" cy="55" r="28" stroke="rgb(var(--rp-accent-500, 14 165 233))"
+                                    stroke-opacity="0.45" stroke-width="1" />
+                                <line x1="130" y1="55" x2="188" y2="32" stroke="rgb(var(--rp-accent-400, 56 189 248))"
+                                    stroke-opacity="0.55" stroke-width="1.2" />
+                                <line x1="130" y1="55" x2="76" y2="74" stroke="#334155" stroke-width="1.2" />
+                                <line x1="130" y1="55" x2="152" y2="90" stroke="#334155" stroke-width="1.2" />
+                                <circle cx="130" cy="55" r="7" fill="rgb(var(--rp-accent-400, 56 189 248))"
+                                    fill-opacity="0.2" stroke="rgb(var(--rp-accent-400, 56 189 248))"
+                                    stroke-width="1.5" />
+                                <circle cx="130" cy="55" r="2.5" fill="rgb(var(--rp-accent-400, 56 189 248))" />
+                                <circle cx="188" cy="32" r="5" fill="var(--rp-surface, #0d1424)" stroke="#34d399"
+                                    stroke-width="1.5" />
+                                <circle cx="76" cy="74" r="4" fill="var(--rp-surface, #0d1424)" stroke="#64748b"
+                                    stroke-width="1.5" />
+                                <circle cx="152" cy="90" r="4" fill="var(--rp-surface, #0d1424)" stroke="#64748b"
+                                    stroke-width="1.5" />
+                                <circle cx="96" cy="26" r="3" fill="#334155" />
+                                <circle cx="206" cy="78" r="3" fill="#334155" />
+                                <rect x="198" y="18" width="46" height="14" rx="7" fill="#064e3b" fill-opacity="0.6"
+                                    stroke="#34d399" stroke-opacity="0.35" />
+                                <text x="221" y="28" text-anchor="middle" fill="#6ee7b7"
+                                    font-family="JetBrains Mono, monospace" font-size="7.5">MATCH</text>
+                            </svg>
+                        </div>
+                    </article>
+
+                    <!-- Card 2: IA Anti-fraude -->
+                    <article
+                        class="group relative rounded-[1.75rem] border border-accent-400/35 bg-gradient-to-b from-surface-900 via-surface-850 to-surface-950 p-6 sm:p-7 flex flex-col justify-between shadow-glow-accent transition-all hover:border-accent-400/55">
+                        <div>
+                            <div class="flex items-center justify-between gap-3 mb-5">
+                                <span
+                                    class="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-emerald-300 bg-emerald-400/10 border border-emerald-400/25 px-3 py-1 rounded-full">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
+                                    IA Anti-fraude
+                                </span>
+                                <a href="#shortlist" aria-label="Ver exemplo de auditoria na shortlist"
+                                    class="w-9 h-9 rounded-full border border-accent-400/40 bg-accent-400/10 flex items-center justify-center text-accent-300 group-hover:bg-accent-400 group-hover:text-surface-950 transition-colors">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <line x1="7" y1="17" x2="17" y2="7" />
+                                        <polyline points="7 7 17 7 17 17" />
+                                    </svg>
+                                </a>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-white tracking-tight">Camada de integridade e
+                                histórico</h3>
+                            <p class="mt-3 text-sm text-slate-300/90 leading-relaxed">
+                                Apoio inteligente para detectar perfis duplicados, currículos inflados, inconsistências
+                                de datas e sinais de assistência indevida em entrevistas e testes remotos.
+                            </p>
+                        </div>
+
+                        <div
+                            class="mt-8 rounded-2xl border border-slate-800/90 bg-surface-950/85 p-4 space-y-2.5 font-mono text-[11px]">
+                            <div class="flex items-center justify-between text-slate-300">
+                                <span class="truncate">identidade_e_perfis</span>
+                                <span class="text-emerald-400">VERIFICADO</span>
+                            </div>
+                            <div class="h-px bg-slate-800/80"></div>
+                            <div class="flex items-center justify-between text-slate-300">
+                                <span class="truncate">coerencia_historico</span>
+                                <span class="text-emerald-400">CONSISTENTE</span>
+                            </div>
+                            <div class="h-px bg-slate-800/80"></div>
+                            <div class="flex items-center justify-between text-slate-300">
+                                <span class="truncate">autoria_teste_live</span>
+                                <span class="text-accent-300">AUDITADO</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card 3: Human-in-the-loop -->
+                    <article
+                        class="group rounded-[1.75rem] border border-slate-800/90 bg-surface-900/70 p-6 sm:p-7 flex flex-col justify-between transition-all hover:border-slate-700">
+                        <div>
+                            <div class="flex items-center justify-between gap-3 mb-5">
+                                <span
+                                    class="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-300 bg-slate-800/90 border border-slate-700/80 px-3 py-1 rounded-full">
+                                    Human-in-the-loop
+                                </span>
+                                <a href="#equipe" aria-label="Conhecer nossas especialistas"
+                                    class="w-9 h-9 rounded-full border border-slate-700 bg-surface-950/60 flex items-center justify-center text-slate-300 group-hover:text-accent-300 group-hover:border-accent-400/50 transition-colors">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <line x1="7" y1="17" x2="17" y2="7" />
+                                        <polyline points="7 7 17 7 17 17" />
+                                    </svg>
+                                </a>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-white tracking-tight">Decisão final sempre
+                                humana</h3>
+                            <p class="mt-3 text-sm text-slate-400 leading-relaxed">
+                                Tecnologia nunca substitui escuta. Todos os finalistas passam por entrevista
+                                aprofundada, checagem de referências e análise de fit cultural feitas por nossas
+                                headhunters.
+                            </p>
+                        </div>
+
+                        <div class="mt-8 rounded-2xl border border-slate-800/80 bg-surface-950/75 p-4 space-y-3">
+                            <div>
+                                <div class="flex justify-between text-[11px] text-slate-400 mb-1">
+                                    <span>Repertório técnico</span>
+                                    <span class="font-mono text-accent-300 tabular-nums">92%</span>
+                                </div>
+                                <div class="h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                                    <div
+                                        class="h-full w-[92%] rounded-full bg-gradient-to-r from-accent-500 to-accent-300">
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-[11px] text-slate-400 mb-1">
+                                    <span>Fit cultural</span>
+                                    <span class="font-mono text-emerald-300 tabular-nums">96%</span>
+                                </div>
+                                <div class="h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                                    <div
+                                        class="h-full w-[96%] rounded-full bg-gradient-to-r from-emerald-500 to-emerald-300">
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-[11px] text-slate-400 mb-1">
+                                    <span>Alinhamento salarial</span>
+                                    <span class="font-mono text-sky-300 tabular-nums">100%</span>
+                                </div>
+                                <div class="h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                                    <div class="h-full w-full rounded-full bg-gradient-to-r from-sky-500 to-accent-300">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
                 </div>
-                <div class="cliente">
-                    <span class="duallure">Duallure</span>
+
+                <!-- Selo de transparência e LGPD -->
+                <div
+                    class="mt-6 rounded-2xl border border-slate-800/80 bg-surface-900/50 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-start sm:items-center gap-3.5">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-400/10 border border-emerald-400/20 text-emerald-300 flex items-center justify-center shrink-0"
+                            aria-hidden="true">
+                            <svg class="w-[18px] h-[18px]" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                <path d="m9 12 2 2 4-4" />
+                            </svg>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            <strong class="text-white font-semibold">IA como apoio, nunca como veredito.</strong> Nenhum
+                            candidato é reprovado automaticamente sem revisão humana — e todo dado é tratado com
+                            consentimento conforme a LGPD.
+                        </p>
+                    </div>
+                    <button type="button" data-open-dialog="modal-lgpd"
+                        class="text-xs font-medium text-accent-300 hover:text-accent-200 underline underline-offset-4 shrink-0 self-start sm:self-center">
+                        Ver diretrizes LGPD
+                    </button>
                 </div>
             </div>
         </section>
 
-        <section class="cta-secondary">
-            <button type="button" class="btn-primary">Vamos começar a seleção juntos?</button>
+        <!-- 6. MODALIDADES DE HUNTING (4 nomes padronizados em todo o site) -->
+        <section id="modalidades" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 reveal">
+            <div class="max-w-7xl mx-auto">
+                <div class="max-w-2xl mb-12">
+                    <span
+                        class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-accent-300 bg-accent-400/10 border border-accent-400/20 px-3.5 py-1 rounded-full mb-4">
+                        Frentes de atuação
+                    </span>
+                    <h2 class="font-display text-2xl sm:text-4xl font-bold text-white tracking-tight">
+                        Modalidades desenhadas para cada tipo de contratação
+                    </h2>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-5">
+                    <!-- Tech & Dados -->
+                    <div
+                        class="rounded-[1.75rem] border border-slate-800/90 bg-surface-900/65 p-6 sm:p-8 flex flex-col justify-between gap-6 hover:border-accent-400/35 transition-colors">
+                        <div>
+                            <div class="flex items-center justify-between gap-3 mb-4">
+                                <div class="w-11 h-11 rounded-2xl bg-accent-400/10 border border-accent-400/20 text-accent-300 flex items-center justify-center"
+                                    aria-hidden="true">
+                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="16 18 22 12 16 6" />
+                                        <polyline points="8 6 2 12 8 18" />
+                                    </svg>
+                                </div>
+                                <span
+                                    class="font-mono text-[10px] uppercase tracking-wider text-slate-400 border border-slate-800 px-2.5 py-1 rounded-full">Remoto
+                                    / Híbrido</span>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-white">Tech &amp; Dados</h3>
+                            <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
+                                Engenharia de software, Tech Leads, DevOps, Dados e Produto. Checagem rigorosa de
+                                histórico técnico e autoria para contratações remotas com mais segurança.
+                            </p>
+                        </div>
+                        <div
+                            class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-800/80">
+                            <span class="text-xs text-slate-400">Ideal para squads e scale-ups</span>
+                            <a href="#contato" data-select-area="Tech & Dados"
+                                class="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-300 hover:text-accent-200">
+                                Alinhar vaga desta área
+                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <line x1="7" y1="17" x2="17" y2="7" />
+                                    <polyline points="7 7 17 7 17 17" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Liderança & Gestão -->
+                    <div
+                        class="rounded-[1.75rem] border border-slate-800/90 bg-surface-900/65 p-6 sm:p-8 flex flex-col justify-between gap-6 hover:border-accent-400/35 transition-colors">
+                        <div>
+                            <div class="flex items-center justify-between gap-3 mb-4">
+                                <div class="w-11 h-11 rounded-2xl bg-sky-400/10 border border-sky-400/20 text-sky-300 flex items-center justify-center"
+                                    aria-hidden="true">
+                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="8" r="4" />
+                                        <path d="M4 20a8 8 0 0 1 16 0" />
+                                    </svg>
+                                </div>
+                                <span
+                                    class="font-mono text-[10px] uppercase tracking-wider text-slate-400 border border-slate-800 px-2.5 py-1 rounded-full">Confidencial</span>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-white">Liderança &amp; Gestão</h3>
+                            <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
+                                Executive Search para coordenações, gerências, diretorias e substituições estratégicas
+                                sob sigilo total. Mapeamento direto e referências aprofundadas.
+                            </p>
+                        </div>
+                        <div
+                            class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-800/80">
+                            <span class="text-xs text-slate-400">Ideal para posições-chave</span>
+                            <a href="#contato" data-select-area="Liderança & Gestão"
+                                class="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-300 hover:text-accent-200">
+                                Alinhar vaga desta área
+                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <line x1="7" y1="17" x2="17" y2="7" />
+                                    <polyline points="7 7 17 7 17 17" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Comercial B2B -->
+                    <div
+                        class="rounded-[1.75rem] border border-slate-800/90 bg-surface-900/65 p-6 sm:p-8 flex flex-col justify-between gap-6 hover:border-accent-400/35 transition-colors">
+                        <div>
+                            <div class="flex items-center justify-between gap-3 mb-4">
+                                <div class="w-11 h-11 rounded-2xl bg-emerald-400/10 border border-emerald-400/20 text-emerald-300 flex items-center justify-center"
+                                    aria-hidden="true">
+                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+                                        <polyline points="16 7 22 7 22 13" />
+                                    </svg>
+                                </div>
+                                <span
+                                    class="font-mono text-[10px] uppercase tracking-wider text-slate-400 border border-slate-800 px-2.5 py-1 rounded-full">Híbrido
+                                    / Brasil</span>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-white">Comercial B2B</h3>
+                            <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
+                                Executivos de contas (AE), SDRs seniores, pré-vendas e gestores comerciais com histórico
+                                comprovado em vendas consultivas e ciclos complexos.
+                            </p>
+                        </div>
+                        <div
+                            class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-800/80">
+                            <span class="text-xs text-slate-400">Ideal para expansão de receita</span>
+                            <a href="#contato" data-select-area="Comercial B2B"
+                                class="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-300 hover:text-accent-200">
+                                Alinhar vaga desta área
+                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <line x1="7" y1="17" x2="17" y2="7" />
+                                    <polyline points="7 7 17 7 17 17" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Indústria & Operações -->
+                    <div
+                        class="rounded-[1.75rem] border border-slate-800/90 bg-surface-900/65 p-6 sm:p-8 flex flex-col justify-between gap-6 hover:border-accent-400/35 transition-colors">
+                        <div>
+                            <div class="flex items-center justify-between gap-3 mb-4">
+                                <div class="w-11 h-11 rounded-2xl bg-slate-800 border border-slate-700 text-accent-200 flex items-center justify-center"
+                                    aria-hidden="true">
+                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M2 20h20" />
+                                        <path d="M5 20V8l5 3V8l5 3V5l4 2v13" />
+                                    </svg>
+                                </div>
+                                <span
+                                    class="font-mono text-[10px] uppercase tracking-wider text-slate-400 border border-slate-800 px-2.5 py-1 rounded-full">Vale
+                                    do Paraíba</span>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-white">Indústria &amp; Operações</h3>
+                            <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
+                                Especialistas em engenharia, logística, qualidade, PCP, supply chain e operações
+                                críticas — com forte rede local em Taubaté, São José dos Campos e eixo Dutra.
+                            </p>
+                        </div>
+                        <div
+                            class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-800/80">
+                            <span class="text-xs text-slate-400">Ideal para indústrias e CDs</span>
+                            <a href="#contato" data-select-area="Indústria & Operações"
+                                class="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-300 hover:text-accent-200">
+                                Alinhar vaga desta área
+                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <line x1="7" y1="17" x2="17" y2="7" />
+                                    <polyline points="7 7 17 7 17 17" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Setores atendidos -->
+                <div class="mt-8 flex flex-wrap items-center gap-2.5">
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-slate-400 mr-2">Setores
+                        atendidos:</span>
+                    <span
+                        class="text-xs text-slate-300 bg-surface-900 border border-slate-800 px-3.5 py-1.5 rounded-full">Tecnologia
+                        &amp; SaaS</span>
+                    <span
+                        class="text-xs text-slate-300 bg-surface-900 border border-slate-800 px-3.5 py-1.5 rounded-full">Logística
+                        &amp; Supply Chain</span>
+                    <span
+                        class="text-xs text-slate-300 bg-surface-900 border border-slate-800 px-3.5 py-1.5 rounded-full">Indústria
+                        &amp; Manufatura</span>
+                    <span
+                        class="text-xs text-slate-300 bg-surface-900 border border-slate-800 px-3.5 py-1.5 rounded-full">Serviços
+                        B2B</span>
+                    <span
+                        class="text-xs text-slate-300 bg-surface-900 border border-slate-800 px-3.5 py-1.5 rounded-full">Saúde
+                        Corporativa</span>
+                    <span
+                        class="text-xs text-slate-300 bg-surface-900 border border-slate-800 px-3.5 py-1.5 rounded-full">Financeiro
+                        &amp; Jurídico</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. EQUIPE (elemento humano da consultoria) -->
+        <section id="equipe" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 reveal">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+                    <div class="max-w-2xl">
+                        <span
+                            class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-accent-300 bg-accent-400/10 border border-accent-400/20 px-3.5 py-1 rounded-full mb-4">
+                            Pessoas por trás da decisão
+                        </span>
+                        <h2 class="font-display text-2xl sm:text-4xl font-bold text-white tracking-tight">
+                            Tecnologia acelera a triagem. Quem entende gente são pessoas.
+                        </h2>
+                    </div>
+                    <p class="text-slate-400 text-sm sm:text-base max-w-md leading-relaxed">
+                        Cada vaga é conduzida por uma headhunter dedicada do início ao fim — sem atendimento robotizado
+                        e com total respeito a empresas e candidatos.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Joana Medeiros -->
+                    <article
+                        class="group rounded-[1.75rem] border border-slate-800/90 bg-surface-900/65 p-4 flex flex-col transition-all hover:border-accent-400/35 hover:-translate-y-1">
+                        <div data-avatar-container
+                            class="relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-surface-950 border border-slate-800/80 mb-4">
+                            <img src="./assets/images/equipe-joana.jpeg"
+                                alt="Retrato corporativo de Joana Medeiros, Sócia e Gerente de Headhunting da RecrutaPro"
+                                width="480" height="600" loading="lazy" data-fallback-initials="JM"
+                                data-fallback-tone="sky"
+                                class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]">
+                            <span
+                                class="absolute z-10 bottom-3 left-3 font-mono text-[10px] uppercase tracking-wider text-slate-100 bg-surface-950/75 backdrop-blur-md border border-white/10 px-2.5 py-1 rounded-full">
+                                Executive
+                            </span>
+                            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer"
+                                aria-label="LinkedIn de Joana Medeiros (link demonstrativo)"
+                                class="absolute z-10 top-3 right-3 w-8 h-8 rounded-full bg-surface-950/75 backdrop-blur-md border border-white/15 flex items-center justify-center text-slate-200 hover:bg-accent-400 hover:text-surface-950 hover:border-accent-400 transition-colors">
+                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path
+                                        d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                                </svg>
+                            </a>
+                        </div>
+                        <div class="px-1 text-left flex-1 flex flex-col">
+                            <h3 class="font-display font-bold text-lg text-white">Joana Medeiros</h3>
+                            <p class="text-xs font-medium text-accent-300 mt-0.5">Sócia &amp; Gerente de Headhunting</p>
+                            <p class="text-sm text-slate-400 leading-relaxed mt-3">
+                                Conduz processos confidenciais e contratações estratégicas de liderança para médias e
+                                grandes empresas.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Carla Souza -->
+                    <article
+                        class="group rounded-[1.75rem] border border-slate-800/90 bg-surface-900/65 p-4 flex flex-col transition-all hover:border-accent-400/35 hover:-translate-y-1">
+                        <div data-avatar-container
+                            class="relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-surface-950 border border-slate-800/80 mb-4">
+                            <img src="./assets/images/equipe-carla.jpeg"
+                                alt="Retrato corporativo de Carla Souza, Headhunter Sênior de Tech e Dados da RecrutaPro"
+                                width="480" height="600" loading="lazy" data-fallback-initials="CS"
+                                data-fallback-tone="accent"
+                                class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]">
+                            <span
+                                class="absolute z-10 bottom-3 left-3 font-mono text-[10px] uppercase tracking-wider text-slate-100 bg-surface-950/75 backdrop-blur-md border border-white/10 px-2.5 py-1 rounded-full">
+                                Tech &amp; Dados
+                            </span>
+                            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer"
+                                aria-label="LinkedIn de Carla Souza (link demonstrativo)"
+                                class="absolute z-10 top-3 right-3 w-8 h-8 rounded-full bg-surface-950/75 backdrop-blur-md border border-white/15 flex items-center justify-center text-slate-200 hover:bg-accent-400 hover:text-surface-950 hover:border-accent-400 transition-colors">
+                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path
+                                        d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                                </svg>
+                            </a>
+                        </div>
+                        <div class="px-1 text-left flex-1 flex flex-col">
+                            <h3 class="font-display font-bold text-lg text-white">Carla Souza</h3>
+                            <p class="text-xs font-medium text-accent-300 mt-0.5">Headhunter Sênior · Tech</p>
+                            <p class="text-sm text-slate-400 leading-relaxed mt-3">
+                                Especialista em busca ativa para engenharia, produto e validação técnica em times
+                                híbridos e remotos.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Maria Oliveira -->
+                    <article
+                        class="group rounded-[1.75rem] border border-slate-800/90 bg-surface-900/65 p-4 flex flex-col transition-all hover:border-accent-400/35 hover:-translate-y-1">
+                        <div data-avatar-container
+                            class="relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-surface-950 border border-slate-800/80 mb-4">
+                            <img src="./assets/images/equipe-maria.jpeg"
+                                alt="Retrato corporativo de Maria Oliveira, Especialista em Avaliação e Integridade da RecrutaPro"
+                                width="480" height="600" loading="lazy" data-fallback-initials="MO"
+                                data-fallback-tone="emerald"
+                                class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]">
+                            <span
+                                class="absolute z-10 bottom-3 left-3 font-mono text-[10px] uppercase tracking-wider text-slate-100 bg-surface-950/75 backdrop-blur-md border border-white/10 px-2.5 py-1 rounded-full">
+                                Indústria &amp; Ops
+                            </span>
+                            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer"
+                                aria-label="LinkedIn de Maria Oliveira (link demonstrativo)"
+                                class="absolute z-10 top-3 right-3 w-8 h-8 rounded-full bg-surface-950/75 backdrop-blur-md border border-white/15 flex items-center justify-center text-slate-200 hover:bg-accent-400 hover:text-surface-950 hover:border-accent-400 transition-colors">
+                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path
+                                        d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                                </svg>
+                            </a>
+                        </div>
+                        <div class="px-1 text-left flex-1 flex flex-col">
+                            <h3 class="font-display font-bold text-lg text-white">Maria Oliveira</h3>
+                            <p class="text-xs font-medium text-accent-300 mt-0.5">Especialista em Avaliação</p>
+                            <p class="text-sm text-slate-400 leading-relaxed mt-3">
+                                Mais de 18 anos entrevistando lideranças, engenheiros e operações críticas com foco em
+                                fit e integridade.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Ana Pereira -->
+                    <article
+                        class="group rounded-[1.75rem] border border-slate-800/90 bg-surface-900/65 p-4 flex flex-col transition-all hover:border-accent-400/35 hover:-translate-y-1">
+                        <div data-avatar-container
+                            class="relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-surface-950 border border-slate-800/80 mb-4">
+                            <img src="./assets/images/equipe-ana.jpeg"
+                                alt="Retrato corporativo de Ana Pereira, Consultora de Talentos e Experiência do Candidato da RecrutaPro"
+                                width="480" height="600" loading="lazy" data-fallback-initials="AP"
+                                data-fallback-tone="slate"
+                                class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]">
+                            <span
+                                class="absolute z-10 bottom-3 left-3 font-mono text-[10px] uppercase tracking-wider text-slate-100 bg-surface-950/75 backdrop-blur-md border border-white/10 px-2.5 py-1 rounded-full">
+                                Experiência
+                            </span>
+                            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer"
+                                aria-label="LinkedIn de Ana Pereira (link demonstrativo)"
+                                class="absolute z-10 top-3 right-3 w-8 h-8 rounded-full bg-surface-950/75 backdrop-blur-md border border-white/15 flex items-center justify-center text-slate-200 hover:bg-accent-400 hover:text-surface-950 hover:border-accent-400 transition-colors">
+                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path
+                                        d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                                </svg>
+                            </a>
+                        </div>
+                        <div class="px-1 text-left flex-1 flex flex-col">
+                            <h3 class="font-display font-bold text-lg text-white">Ana Pereira</h3>
+                            <p class="text-xs font-medium text-accent-300 mt-0.5">Consultora de Talentos</p>
+                            <p class="text-sm text-slate-400 leading-relaxed mt-3">
+                                Coordena checagem de referências, agendas e comunicação transparente em cada etapa com
+                                os candidatos.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. DEPOIMENTOS COM FILTRO (sinalizados como case demonstrativo) -->
+        <section id="depoimentos" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 reveal">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <span
+                            class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-accent-300 bg-accent-400/10 border border-accent-400/20 px-3.5 py-1 rounded-full mb-4">
+                            Relatos · Exemplo demonstrativo
+                        </span>
+                        <h2 class="font-display text-2xl sm:text-4xl font-bold text-white tracking-tight">
+                            Quem contratou — e quem foi contratada
+                        </h2>
+                        <p class="mt-2.5 text-sm text-slate-400 max-w-xl">
+                            A experiência do candidato também protege a marca empregadora da sua empresa.
+                            <span class="text-slate-500">(Depoimentos e empresas fictícios para fins de
+                                demonstração.)</span>
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2 shrink-0" role="group"
+                        aria-label="Filtrar depoimentos">
+                        <button type="button" data-testimonial-filter="todos" aria-pressed="true"
+                            class="whitespace-nowrap shrink-0 text-xs font-semibold px-4 py-2 rounded-full border border-accent-400 bg-accent-400 text-surface-950 transition-colors">
+                            Todos (3)
+                        </button>
+                        <button type="button" data-testimonial-filter="empresa" aria-pressed="false"
+                            class="whitespace-nowrap shrink-0 text-xs font-medium px-4 py-2 rounded-full border border-slate-800 bg-surface-900 text-slate-300 hover:border-slate-700 transition-colors">
+                            Empresas (2)
+                        </button>
+                        <button type="button" data-testimonial-filter="candidato" aria-pressed="false"
+                            class="whitespace-nowrap shrink-0 text-xs font-medium px-4 py-2 rounded-full border border-slate-800 bg-surface-900 text-slate-300 hover:border-slate-700 transition-colors">
+                            Profissionais (1)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <!-- Empresa 1: João Silva -->
+                    <article data-testimonial-category="empresa"
+                        class="testimonial-card rounded-[1.75rem] border border-slate-800/90 bg-surface-900/65 p-6 sm:p-7 flex flex-col justify-between gap-6">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-5">
+                                <span
+                                    class="font-mono text-[10px] uppercase tracking-wider text-accent-300 bg-accent-400/10 border border-accent-400/20 px-2.5 py-1 rounded-full">
+                                    Empresa contratante
+                                </span>
+                                <span class="text-[11px] text-slate-400">Operações</span>
+                            </div>
+                            <svg class="w-7 h-7 text-accent-400/35 mb-3" viewBox="0 0 24 24" fill="currentColor"
+                                aria-hidden="true">
+                                <path
+                                    d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+                            </svg>
+                            <p class="text-sm sm:text-[15px] text-slate-200 leading-relaxed">
+                                "Precisávamos fechar uma posição crítica de logística sem travar a operação. Em menos de
+                                duas semanas recebemos três finalistas realmente alinhados — nenhuma entrevista
+                                perdida."
+                            </p>
+                        </div>
+
+                        <div class="flex items-center gap-3.5 pt-5 border-t border-slate-800/80">
+                            <div data-avatar-container
+                                class="w-12 h-12 rounded-full overflow-hidden border border-slate-700 shrink-0 bg-surface-950">
+                                <img src="./assets/images/depo-joao.jpeg" alt="João Silva, CEO da CL Logistics"
+                                    width="96" height="96" loading="lazy" data-fallback-initials="JS"
+                                    data-fallback-tone="sky" data-fallback-size="avatar"
+                                    class="w-full h-full object-cover object-top">
+                            </div>
+                            <div>
+                                <p class="font-display font-semibold text-sm text-white">João Silva</p>
+                                <p class="text-xs text-slate-400">CEO · CL Logistics <span
+                                        class="text-slate-600">(fictício)</span></p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Empresa 2: Beatriz Almeida -->
+                    <article data-testimonial-category="empresa"
+                        class="testimonial-card rounded-[1.75rem] border border-slate-800/90 bg-surface-900/65 p-6 sm:p-7 flex flex-col justify-between gap-6">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-5">
+                                <span
+                                    class="font-mono text-[10px] uppercase tracking-wider text-accent-300 bg-accent-400/10 border border-accent-400/20 px-2.5 py-1 rounded-full">
+                                    Empresa contratante
+                                </span>
+                                <span class="text-[11px] text-slate-400">Tech Remoto</span>
+                            </div>
+                            <svg class="w-7 h-7 text-accent-400/35 mb-3" viewBox="0 0 24 24" fill="currentColor"
+                                aria-hidden="true">
+                                <path
+                                    d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+                            </svg>
+                            <p class="text-sm sm:text-[15px] text-slate-200 leading-relaxed">
+                                "Em vagas remotas de tecnologia, a verificação de histórico e autoria técnica fez toda a
+                                diferença. Contratamos com segurança total e o profissional já está liderando entregas."
+                            </p>
+                        </div>
+
+                        <div class="flex items-center gap-3.5 pt-5 border-t border-slate-800/80">
+                            <div data-avatar-container
+                                class="w-12 h-12 rounded-full overflow-hidden border border-slate-700 shrink-0 bg-surface-950">
+                                <img src="./assets/images/depo-beatriz.jpeg"
+                                    alt="Beatriz Almeida, Diretora de TI da TechSolutions" width="96" height="96"
+                                    loading="lazy" data-fallback-initials="BA" data-fallback-tone="accent"
+                                    data-fallback-size="avatar" class="w-full h-full object-cover object-top">
+                            </div>
+                            <div>
+                                <p class="font-display font-semibold text-sm text-white">Beatriz Almeida</p>
+                                <p class="text-xs text-slate-400">Diretora de TI · TechSolutions <span
+                                        class="text-slate-600">(fictício)</span></p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Profissional alocada: Aline Takahashi -->
+                    <article data-testimonial-category="candidato"
+                        class="testimonial-card rounded-[1.75rem] border border-emerald-400/25 bg-gradient-to-b from-surface-900/85 to-emerald-950/15 p-6 sm:p-7 flex flex-col justify-between gap-6">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-5">
+                                <span
+                                    class="font-mono text-[10px] uppercase tracking-wider text-emerald-300 bg-emerald-400/10 border border-emerald-400/20 px-2.5 py-1 rounded-full">
+                                    Profissional alocada
+                                </span>
+                                <span class="text-[11px] text-slate-400">Experiência</span>
+                            </div>
+                            <svg class="w-7 h-7 text-emerald-400/35 mb-3" viewBox="0 0 24 24" fill="currentColor"
+                                aria-hidden="true">
+                                <path
+                                    d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+                            </svg>
+                            <p class="text-sm sm:text-[15px] text-slate-200 leading-relaxed">
+                                "Fui abordada com transparência total sobre o desafio, a cultura da empresa e cada etapa
+                                do processo. Cheguei na entrevista final preparada e segura para aceitar a proposta."
+                            </p>
+                        </div>
+
+                        <div class="flex items-center gap-3.5 pt-5 border-t border-slate-800/80">
+                            <div data-avatar-container
+                                class="w-12 h-12 rounded-full overflow-hidden border border-emerald-400/30 shrink-0 bg-surface-950">
+                                <img src="./assets/images/depo-aline.jpeg"
+                                    alt="Aline Takahashi, Desenvolvedora Front-end Sênior" width="96" height="96"
+                                    loading="lazy" data-fallback-initials="AT" data-fallback-tone="emerald"
+                                    data-fallback-size="avatar" class="w-full h-full object-cover object-top">
+                            </div>
+                            <div>
+                                <p class="font-display font-semibold text-sm text-white">Aline Takahashi</p>
+                                <p class="text-xs text-slate-400">Dev Front-end Sênior · Contratada <span
+                                        class="text-slate-600">(fictício)</span></p>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. DÚVIDAS FREQUENTES (FAQ em <details> nativo) -->
+        <section id="duvidas" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 reveal">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-12">
+                    <span
+                        class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-accent-300 bg-accent-400/10 border border-accent-400/20 px-3.5 py-1 rounded-full mb-4">
+                        Dúvidas frequentes
+                    </span>
+                    <h2 class="font-display text-2xl sm:text-4xl font-bold text-white tracking-tight">
+                        Perguntas diretas sobre o nosso trabalho
+                    </h2>
+                </div>
+
+                <div class="space-y-3">
+                    <details class="group rounded-2xl border border-slate-800/90 bg-surface-900/60 overflow-hidden"
+                        open>
+                        <summary
+                            class="flex items-center justify-between gap-4 px-6 py-5 cursor-pointer text-left font-display font-semibold text-sm sm:text-base text-white hover:text-accent-300 transition-colors">
+                            <span>Qual a diferença entre headhunting e um recrutamento tradicional?</span>
+                            <svg class="faq-chevron w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9" />
+                            </svg>
+                        </summary>
+                        <div class="px-6 pb-5 text-sm text-slate-400 leading-relaxed">
+                            No recrutamento tradicional você publica a vaga e espera currículos chegarem. No
+                            headhunting, alinhamos o perfil ideal e vamos ativamente atrás de profissionais aderentes —
+                            incluindo quem está empregado e fora dos portais — entregando apenas uma shortlist enxuta e
+                            qualificada.
+                        </div>
+                    </details>
+
+                    <details class="group rounded-2xl border border-slate-800/90 bg-surface-900/60 overflow-hidden">
+                        <summary
+                            class="flex items-center justify-between gap-4 px-6 py-5 cursor-pointer text-left font-display font-semibold text-sm sm:text-base text-white hover:text-accent-300 transition-colors">
+                            <span>Como funciona a verificação com IA anti-fraude respeitando a LGPD?</span>
+                            <svg class="faq-chevron w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9" />
+                            </svg>
+                        </summary>
+                        <div class="px-6 pb-5 text-sm text-slate-400 leading-relaxed">
+                            Analisamos exclusivamente informações profissionais fornecidas pelo próprio candidato e
+                            fontes públicas (como LinkedIn, GitHub e portfólios), além de consistência técnica durante
+                            entrevistas ao vivo. Tudo ocorre com aviso e consentimento, sem coleta invasiva nem
+                            armazenamento desnecessário.
+                        </div>
+                    </details>
+
+                    <details class="group rounded-2xl border border-slate-800/90 bg-surface-900/60 overflow-hidden">
+                        <summary
+                            class="flex items-center justify-between gap-4 px-6 py-5 cursor-pointer text-left font-display font-semibold text-sm sm:text-base text-white hover:text-accent-300 transition-colors">
+                            <span>A IA pode descartar um candidato automaticamente?</span>
+                            <svg class="faq-chevron w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9" />
+                            </svg>
+                        </summary>
+                        <div class="px-6 pb-5 text-sm text-slate-400 leading-relaxed">
+                            Não. A tecnologia apenas sinaliza pontos de atenção (como lacunas de data ou divergência de
+                            escopo) para guiar nossa checagem. A avaliação, o diálogo com o profissional e a
+                            recomendação final são sempre conduzidos por uma headhunter humana.
+                        </div>
+                    </details>
+
+                    <details class="group rounded-2xl border border-slate-800/90 bg-surface-900/60 overflow-hidden">
+                        <summary
+                            class="flex items-center justify-between gap-4 px-6 py-5 cursor-pointer text-left font-display font-semibold text-sm sm:text-base text-white hover:text-accent-300 transition-colors">
+                            <span>Qual é o modelo de cobrança (success fee)?</span>
+                            <svg class="faq-chevron w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9" />
+                            </svg>
+                        </summary>
+                        <div class="px-6 pb-5 text-sm text-slate-400 leading-relaxed">
+                            Para a maioria das posições trabalhamos no modelo <em>success fee</em>: você só paga após a
+                            contratação efetiva do profissional aprovado. Em projetos confidenciais ou executivos de
+                            alta complexidade, apresentamos proposta personalizada antes do início.
+                        </div>
+                    </details>
+
+                    <details class="group rounded-2xl border border-slate-800/90 bg-surface-900/60 overflow-hidden">
+                        <summary
+                            class="flex items-center justify-between gap-4 px-6 py-5 cursor-pointer text-left font-display font-semibold text-sm sm:text-base text-white hover:text-accent-300 transition-colors">
+                            <span>E se a pessoa contratada sair durante o período de experiência?</span>
+                            <svg class="faq-chevron w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9" />
+                            </svg>
+                        </summary>
+                        <div class="px-6 pb-5 text-sm text-slate-400 leading-relaxed">
+                            Oferecemos garantia contratual de 90 dias. Se houver desligamento ou pedido de saída dentro
+                            desse período, reabrimos o hunting e apresentamos nova shortlist sem custo adicional de taxa
+                            de serviço.
+                        </div>
+                    </details>
+
+                    <details class="group rounded-2xl border border-slate-800/90 bg-surface-900/60 overflow-hidden">
+                        <summary
+                            class="flex items-center justify-between gap-4 px-6 py-5 cursor-pointer text-left font-display font-semibold text-sm sm:text-base text-white hover:text-accent-300 transition-colors">
+                            <span>Vocês atendem apenas empresas de Taubaté e Vale do Paraíba?</span>
+                            <svg class="faq-chevron w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9" />
+                            </svg>
+                        </summary>
+                        <div class="px-6 pb-5 text-sm text-slate-400 leading-relaxed">
+                            Nossa base está no Vale do Paraíba, onde temos forte rede industrial e logística presencial.
+                            Para posições híbridas em São Paulo e vagas remotas (especialmente Tech, Dados e Comercial
+                            B2B), atuamos em todo o Brasil.
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. CONTATO & BRIEF RÁPIDO DE VAGA -->
+        <section id="contato" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 reveal">
+            <div
+                class="max-w-7xl mx-auto rounded-[2rem] sm:rounded-[2.5rem] border border-slate-800/90 bg-gradient-to-br from-surface-900 via-surface-850 to-surface-950 p-6 sm:p-10 lg:p-12 relative overflow-hidden isolate">
+                <div class="surface-grid-subtle absolute inset-0 z-0 pointer-events-none opacity-60" aria-hidden="true">
+                </div>
+                <div class="absolute -bottom-28 -right-24 w-[420px] h-[420px] rounded-full bg-accent-500/[0.08] blur-[100px] z-0 pointer-events-none"
+                    aria-hidden="true"></div>
+
+                <div class="relative z-10 grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+                    <!-- Coluna Esquerda -->
+                    <div class="lg:col-span-5 flex flex-col justify-between gap-8">
+                        <div>
+                            <span
+                                class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-accent-300 bg-accent-400/10 border border-accent-400/20 px-3.5 py-1 rounded-full mb-4">
+                                Vamos conversar
+                            </span>
+                            <h2
+                                class="font-display text-2xl sm:text-4xl font-bold text-white tracking-tight leading-tight">
+                                Conte qual posição precisa preencher.
+                            </h2>
+                            <p class="mt-4 text-sm sm:text-base text-slate-400 leading-relaxed">
+                                Monte um brief em 3 cliques ao lado ou fale diretamente com nossa equipe para entender
+                                prazo estimado e formato de trabalho.
+                            </p>
+                        </div>
+
+                        <div class="space-y-4 text-sm">
+                            <a href="https://wa.me/5512991234567" target="_blank" rel="noopener noreferrer"
+                                class="flex items-center gap-3.5 rounded-2xl border border-slate-800 bg-surface-950/55 hover:border-emerald-400/40 px-4 py-3.5 transition-colors group">
+                                <span
+                                    class="w-10 h-10 rounded-xl bg-emerald-400/10 border border-emerald-400/20 text-emerald-300 flex items-center justify-center shrink-0"
+                                    aria-hidden="true">
+                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                                        <path
+                                            d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.14.11-1.84-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.49.22.57.34.07.13.07.72-.17 1.4z" />
+                                    </svg>
+                                </span>
+                                <div>
+                                    <span
+                                        class="block text-[11px] font-mono uppercase tracking-wider text-slate-500">WhatsApp
+                                        Comercial</span>
+                                    <span
+                                        class="font-medium text-white group-hover:text-emerald-300 transition-colors tabular-nums">(12)
+                                        99123-4567</span>
+                                </div>
+                            </a>
+
+                            <a href="mailto:contato@recrutapro.com.br"
+                                class="flex items-center gap-3.5 rounded-2xl border border-slate-800 bg-surface-950/55 hover:border-accent-400/40 px-4 py-3.5 transition-colors group">
+                                <span
+                                    class="w-10 h-10 rounded-xl bg-accent-400/10 border border-accent-400/20 text-accent-300 flex items-center justify-center shrink-0"
+                                    aria-hidden="true">
+                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="2" y="4" width="20" height="16" rx="2" />
+                                        <polyline points="22,6 12,13 2,6" />
+                                    </svg>
+                                </span>
+                                <div>
+                                    <span
+                                        class="block text-[11px] font-mono uppercase tracking-wider text-slate-500">E-mail
+                                        corporativo</span>
+                                    <span
+                                        class="font-medium text-white group-hover:text-accent-300 transition-colors">contato@recrutapro.com.br</span>
+                                </div>
+                            </a>
+
+                            <div
+                                class="flex items-center gap-3.5 rounded-2xl border border-slate-800 bg-surface-950/55 px-4 py-3.5">
+                                <span
+                                    class="w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 flex items-center justify-center shrink-0"
+                                    aria-hidden="true">
+                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="10" />
+                                        <polyline points="12 6 12 12 16 14" />
+                                    </svg>
+                                </span>
+                                <div>
+                                    <span
+                                        class="block text-[11px] font-mono uppercase tracking-wider text-slate-500">Atendimento</span>
+                                    <span class="text-slate-200">Seg a Sex · 8h30 às 18h · Taubaté/SP</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div
+                            class="rounded-2xl border border-slate-800/90 bg-surface-950/60 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <p class="text-sm font-semibold text-white">Está em busca de recolocação?</p>
+                                <p class="text-xs text-slate-400 mt-0.5">Deixe seu LinkedIn no banco de talentos.</p>
+                            </div>
+                            <button type="button" data-open-dialog="modal-candidato"
+                                class="shrink-0 text-xs font-semibold text-accent-300 hover:text-surface-950 hover:bg-accent-400 border border-accent-400/40 px-4 py-2 rounded-full transition-colors">
+                                Enviar perfil
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Coluna Direita: Construtor rápido de Brief -->
+                    <div
+                        class="lg:col-span-7 rounded-3xl border border-slate-800/90 bg-surface-950/75 p-5 sm:p-7 space-y-6">
+                        <div
+                            class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-800/80">
+                            <span class="font-display font-semibold text-base text-white">Brief rápido de vaga</span>
+                            <span
+                                class="font-mono text-[11px] text-emerald-300 bg-emerald-400/10 border border-emerald-400/20 px-2.5 py-1 rounded-full tabular-nums">
+                                Estimativa p/ este perfil: <strong id="brief-sla" class="font-semibold">7 a 10 dias
+                                    úteis</strong>
+                            </span>
+                        </div>
+
+                        <!-- Passo 1: Área (exact same 4 frentes) -->
+                        <div>
+                            <p class="font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-2.5">1. Qual
+                                frente de atuação?</p>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button type="button" data-brief-area="Tech & Dados" aria-pressed="true"
+                                    class="text-left text-xs sm:text-sm font-medium px-3.5 py-2.5 rounded-xl border border-accent-400/60 bg-accent-400/15 text-accent-200 transition-colors">
+                                    Tech &amp; Dados
+                                </button>
+                                <button type="button" data-brief-area="Liderança & Gestão" aria-pressed="false"
+                                    class="text-left text-xs sm:text-sm font-medium px-3.5 py-2.5 rounded-xl border border-slate-800 bg-surface-950/60 text-slate-300 hover:border-slate-700 transition-colors">
+                                    Liderança &amp; Gestão
+                                </button>
+                                <button type="button" data-brief-area="Comercial B2B" aria-pressed="false"
+                                    class="text-left text-xs sm:text-sm font-medium px-3.5 py-2.5 rounded-xl border border-slate-800 bg-surface-950/60 text-slate-300 hover:border-slate-700 transition-colors">
+                                    Comercial B2B
+                                </button>
+                                <button type="button" data-brief-area="Indústria & Operações" aria-pressed="false"
+                                    class="text-left text-xs sm:text-sm font-medium px-3.5 py-2.5 rounded-xl border border-slate-800 bg-surface-950/60 text-slate-300 hover:border-slate-700 transition-colors">
+                                    Indústria &amp; Operações
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Passo 2: Formato -->
+                        <div>
+                            <p class="font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-2.5">2. Formato
+                                da posição</p>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button type="button" data-brief-modelo="Remoto" aria-pressed="true"
+                                    class="text-center text-xs sm:text-sm font-medium px-3 py-2.5 rounded-xl border border-accent-400/60 bg-accent-400/15 text-accent-200 transition-colors">
+                                    Remoto
+                                </button>
+                                <button type="button" data-brief-modelo="Híbrido" aria-pressed="false"
+                                    class="text-center text-xs sm:text-sm font-medium px-3 py-2.5 rounded-xl border border-slate-800 bg-surface-950/60 text-slate-300 hover:border-slate-700 transition-colors">
+                                    Híbrido
+                                </button>
+                                <button type="button" data-brief-modelo="Presencial" aria-pressed="false"
+                                    class="text-center text-xs sm:text-sm font-medium px-3 py-2.5 rounded-xl border border-slate-800 bg-surface-950/60 text-slate-300 hover:border-slate-700 transition-colors">
+                                    Presencial
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Passo 3: Prioridade -->
+                        <div>
+                            <p class="font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-2.5">3.
+                                Prioridade / contexto</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                <button type="button" data-brief-urgencia="Alta (até 15 dias)" aria-pressed="true"
+                                    class="text-center text-xs font-medium px-3 py-2.5 rounded-xl border border-accent-400/60 bg-accent-400/15 text-accent-200 transition-colors">
+                                    Alta (até 15 dias)
+                                </button>
+                                <button type="button" data-brief-urgencia="Planejada (30 dias)" aria-pressed="false"
+                                    class="text-center text-xs font-medium px-3 py-2.5 rounded-xl border border-slate-800 bg-surface-950/60 text-slate-300 hover:border-slate-700 transition-colors">
+                                    Planejada (30 dias)
+                                </button>
+                                <button type="button" data-brief-urgencia="Confidencial" aria-pressed="false"
+                                    class="text-center text-xs font-medium px-3 py-2.5 rounded-xl border border-slate-800 bg-surface-950/60 text-slate-300 hover:border-slate-700 transition-colors">
+                                    Confidencial
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Empresa opcional -->
+                        <div>
+                            <label for="brief-company"
+                                class="block font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-2">Sua
+                                empresa (opcional)</label>
+                            <input id="brief-company" type="text" placeholder="Ex.: TechSolutions"
+                                autocomplete="organization"
+                                class="w-full rounded-xl border border-slate-800 bg-surface-900/75 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-accent-400 focus:outline-none transition-colors">
+                        </div>
+
+                        <!-- Prévia pronta no HTML (nunca fica vazia sem JS) -->
+                        <div class="rounded-2xl border border-slate-800/90 bg-surface-900/65 p-4">
+                            <p class="font-mono text-[10px] uppercase tracking-wider text-slate-500 mb-2">Prévia da
+                                mensagem</p>
+                            <pre id="brief-preview"
+                                class="font-mono text-xs text-slate-200 whitespace-pre-wrap leading-relaxed">Olá, equipe RecrutaPro! Vim pelo site.
+                                    Gostaria de conversar sobre uma posição em aberto.
+                                    • Frente: Tech & Dados
+                                    • Formato: Remoto
+                                    • Prioridade: Alta (até 15 dias)
+                                    Podemos agendar um alinhamento rápido de perfil?</pre>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <a id="brief-whatsapp-link"
+                                href="https://wa.me/5512991234567?text=Ol%C3%A1%2C%20equipe%20RecrutaPro%21%20Vim%20pelo%20site.%0AGostaria%20de%20conversar%20sobre%20uma%20posi%C3%A7%C3%A3o%20em%20aberto.%0A%E2%80%A2%20Frente%3A%20Tech%20%26%20Dados%0A%E2%80%A2%20Formato%3A%20Remoto%0A%E2%80%A2%20Prioridade%3A%20Alta%20%28at%C3%A9%2015%20dias%29%0APodemos%20agendar%20um%20alinhamento%20r%C3%A1pido%20de%20perfil%3F"
+                                target="_blank" rel="noopener noreferrer"
+                                class="flex-1 inline-flex items-center justify-center gap-2 bg-accent-400 hover:bg-accent-300 text-surface-950 font-semibold text-sm px-6 py-3.5 rounded-full transition-colors">
+                                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"
+                                    aria-hidden="true">
+                                    <path
+                                        d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.14.11-1.84-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.49.22.57.34.07.13.07.72-.17 1.4z" />
+                                </svg>
+                                Enviar pelo WhatsApp
+                            </a>
+                            <button type="button" id="brief-copy-btn"
+                                class="inline-flex items-center justify-center gap-2 border border-slate-700 hover:border-accent-400/50 bg-surface-900 text-slate-200 font-medium text-sm px-6 py-3.5 rounded-full transition-colors">
+                                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                                </svg>
+                                <span data-copy-label>Copiar mensagem</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </section>
     </main>
 
-    <footer class="footer">
-        <div class="footer-container">
-            <div class="footer-img">
-                <img src="./assets/RecrutaPro_md.png" alt="RecrutaPro" width="228px" height="auto">
-                <div class="duvidas">
-                    <h3>Ainda com dúvidas?</h3>
-                    <div class="wrapper">
-                        <img src="./assets/whatsapp.png" alt="WhatsApp">
-                        <span>(12) 99111-1111</span>
-                    </div>
+    <!-- RODAPÉ COMPLETO -->
+    <footer class="mt-6 border-t border-slate-800/80 bg-surface-950">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-14">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800/80">
+                <!-- Marca -->
+                <div class="space-y-4">
+                    <a href="#inicio" class="inline-flex items-center gap-2.5" aria-label="RecrutaPro — Voltar ao topo">
+                        <svg class="w-8 h-8 shrink-0 text-accent-400" viewBox="0 0 32 32" fill="none"
+                            aria-hidden="true">
+                            <rect width="32" height="32" rx="9" fill="var(--rp-surface, #0d1424)" stroke="#1e293b" />
+                            <circle cx="16" cy="16" r="8.2" stroke="currentColor" stroke-width="2"
+                                stroke-dasharray="38 14" stroke-linecap="round" />
+                            <circle cx="16" cy="16" r="2.8" fill="#34d399" />
+                        </svg>
+                        <span class="font-display text-xl tracking-tight leading-none">
+                            <span class="font-normal text-accent-400">Recruta</span><span
+                                class="font-bold text-white">Pro</span>
+                        </span>
+                    </a>
+                    <p class="text-sm text-slate-400 leading-relaxed max-w-xs">
+                        Consultoria de headhunting B2B unindo busca ativa, verificação inteligente e curadoria humana.
+                    </p>
+                    <p class="font-mono text-[10px] uppercase tracking-wider text-slate-500">
+                        Projeto demonstrativo · dados fictícios
+                    </p>
+                </div>
+
+                <!-- Navegação -->
+                <div>
+                    <h3 class="font-display text-sm font-semibold text-white mb-4">Navegação</h3>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="#metodologia" class="hover:text-accent-300 transition-colors">Processo</a></li>
+                        <li><a href="#shortlist" class="hover:text-accent-300 transition-colors">Shortlist</a></li>
+                        <li><a href="#antifraude" class="hover:text-accent-300 transition-colors">Diferenciais</a></li>
+                        <li><a href="#modalidades" class="hover:text-accent-300 transition-colors">Modalidades</a></li>
+                        <li><a href="#equipe" class="hover:text-accent-300 transition-colors">Equipe</a></li>
+                        <li><a href="#depoimentos" class="hover:text-accent-300 transition-colors">Depoimentos</a></li>
+                        <li><a href="#duvidas" class="hover:text-accent-300 transition-colors">Dúvidas</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contato -->
+                <div>
+                    <h3 class="font-display text-sm font-semibold text-white mb-4">Contato</h3>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li class="flex items-start gap-2.5">
+                            <svg class="w-4 h-4 text-slate-500 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                                <circle cx="12" cy="10" r="3" />
+                            </svg>
+                            <span>Região Central · Taubaté/SP<br><span class="text-xs text-slate-500">Presencial e
+                                    remoto Brasil</span></span>
+                        </li>
+                        <li>
+                            <a href="tel:+551234112200"
+                                class="inline-flex items-center gap-2.5 hover:text-accent-300 transition-colors tabular-nums">
+                                <svg class="w-4 h-4 text-slate-500 shrink-0" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                    stroke-linejoin="round" aria-hidden="true">
+                                    <path
+                                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z" />
+                                </svg>
+                                (12) 3411-2200 <span class="text-xs text-slate-500">(fixo)</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://wa.me/5512991234567" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center gap-2.5 hover:text-emerald-300 transition-colors tabular-nums">
+                                <svg class="w-4 h-4 text-emerald-400/80 shrink-0" viewBox="0 0 24 24"
+                                    fill="currentColor" aria-hidden="true">
+                                    <path
+                                        d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.14.11-1.84-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.49.22.57.34.07.13.07.72-.17 1.4z" />
+                                </svg>
+                                (12) 99123-4567 <span class="text-xs text-slate-500">(WhatsApp)</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="mailto:contato@recrutapro.com.br"
+                                class="inline-flex items-center gap-2.5 hover:text-accent-300 transition-colors">
+                                <svg class="w-4 h-4 text-slate-500 shrink-0" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                    stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                                    <polyline points="22,6 12,13 2,6" />
+                                </svg>
+                                contato@recrutapro.com.br
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Canais & Privacidade -->
+                <div>
+                    <h3 class="font-display text-sm font-semibold text-white mb-4">Canais &amp; Privacidade</h3>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li>
+                            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center gap-2.5 hover:text-accent-300 transition-colors">
+                                <svg class="w-4 h-4 text-slate-500 shrink-0" viewBox="0 0 24 24" fill="currentColor"
+                                    aria-hidden="true">
+                                    <path
+                                        d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                                </svg>
+                                LinkedIn
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center gap-2.5 hover:text-accent-300 transition-colors">
+                                <svg class="w-4 h-4 text-slate-500 shrink-0" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                    stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                                </svg>
+                                Instagram
+                            </a>
+                        </li>
+                        <li class="pt-1">
+                            <button type="button" data-open-dialog="modal-candidato"
+                                class="hover:text-accent-300 transition-colors text-left">
+                                Banco de talentos (Candidatos)
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" data-open-dialog="modal-lgpd"
+                                class="hover:text-accent-300 transition-colors text-left">
+                                Política de Privacidade &amp; LGPD
+                            </button>
+                        </li>
+                    </ul>
                 </div>
             </div>
-            <!-- Informações de Contato -->
-            <div class="footer-contact">
-                <h3>Contato</h3>
-                <ul>
-                    <li>
-                        <a href="https://maps.app.goo.gl/AEHcQbSNnqcRJVjYA">
-                            <i class="fa-solid fa-location-dot"></i>Rua Exemplo, 123, Centro - Taubaté/SP
-                        </a>
-                    </li>
-                    <li>
-                        <a href="tel: (12) 1234-5678">
-                            <i class="fa-solid fa-phone"></i>(12) 1234-5678
-                        </a>
-                    </li>
-                    <li>
-                        <a href="mailto: teste">
-                            <i class="fa-solid fa-at"></i>contato@recrutapro.com.br
-                        </a>
-                    </li>
-                </ul>
-            </div>
-            <!-- Redes Sociais -->
-            <div class="footer-social">
-                <h3>Nos Siga</h3>
-                <ul>
-                    <li>
-                        <a href="https://www.linkedin.com/" target="_blank">
-                            <i class="fa-brands fa-linkedin"></i>LinkedIn
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://www.instagram.com/" target="_blank">
-                            <i class="fa-brands fa-instagram"></i>Instagram
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://www.facebook.com/" target="_blank">
-                            <i class="fa-brands fa-facebook"></i>Facebook
-                        </a>
-                    </li>
-                </ul>
-            </div>
-        </div>
 
-        <div class="desenvolvido-por">
-            <span class="description">Desenvolvido por <a href="https://www.linkedin.com/in/samuelkorosi/"
-                    target="_blank">Samuel Korosi</a>.</span>
-            <div class="redes-sociais">
-                <span class="pipe">|</span>
-                <a href="https://www.linkedin.com/in/samuelkorosi/" target="_blank">
-                    <i class="fa-brands fa-linkedin"></i>
-                </a>
-                <span class="pipe">|</span>
-                <a href="https://github.com/samuelkorosi" target="_blank">
-                    <i class="fa-brands fa-github"></i>
-                </a>
+            <!-- Linha inferior -->
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; <span id="current-year">2026</span> RecrutaPro Headhunting. Todos os direitos reservados.</p>
+
+                <div class="flex items-center gap-3">
+                    <span>Desenvolvido por <a href="https://www.linkedin.com/in/samuelkorosi/" target="_blank"
+                            rel="noopener noreferrer"
+                            class="text-slate-300 hover:text-accent-300 font-medium transition-colors">Samuel
+                            Korosi</a></span>
+                    <span class="text-slate-700" aria-hidden="true">|</span>
+                    <a href="https://www.linkedin.com/in/samuelkorosi/" target="_blank" rel="noopener noreferrer"
+                        aria-label="LinkedIn de Samuel Korosi"
+                        class="w-7 h-7 rounded-lg bg-surface-900 border border-slate-800 flex items-center justify-center text-slate-300 hover:text-accent-300 hover:border-accent-400/40 transition-colors">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path
+                                d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                        </svg>
+                    </a>
+                    <a href="https://github.com/samuelkorosi" target="_blank" rel="noopener noreferrer"
+                        aria-label="GitHub de Samuel Korosi"
+                        class="w-7 h-7 rounded-lg bg-surface-900 border border-slate-800 flex items-center justify-center text-slate-300 hover:text-accent-300 hover:border-accent-400/40 transition-colors">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path
+                                d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z" />
+                        </svg>
+                    </a>
+                </div>
             </div>
         </div>
     </footer>
-    <script src="swiper-bundle.min.js"></script>
-    <script src="./script.js"></script>
-</body>
 
+    <!-- MODAL 1: BANCO DE TALENTOS -->
+    <dialog id="modal-candidato" aria-labelledby="modal-candidato-titulo"
+        class="w-[calc(100%-2rem)] max-w-lg rounded-3xl border border-slate-800 bg-surface-950 text-slate-100 p-0 shadow-2xl shadow-black/70">
+        <div class="p-6 sm:p-7">
+            <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-800/80">
+                <div>
+                    <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-accent-300">Para
+                        profissionais</span>
+                    <h2 id="modal-candidato-titulo" class="font-display text-xl font-bold text-white mt-1">Banco de
+                        talentos RecrutaPro</h2>
+                </div>
+                <button type="button" data-close-dialog aria-label="Fechar janela"
+                    class="w-8 h-8 rounded-full border border-slate-800 bg-surface-900 flex items-center justify-center text-slate-400 hover:text-white shrink-0">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+
+            <form id="candidate-form" class="mt-5 space-y-4">
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    Mantemos seus dados sob sigilo e só entramos em contato quando surgir uma posição aderente ao seu
+                    momento de carreira. <span class="text-slate-500">(Envio simulado neste projeto
+                        demonstrativo.)</span>
+                </p>
+
+                <div>
+                    <label for="cand-nome" class="block text-xs font-medium text-slate-300 mb-1.5">Nome completo</label>
+                    <input id="cand-nome" name="cand_nome" type="text" required placeholder="Seu nome"
+                        class="w-full rounded-xl border border-slate-800 bg-surface-900 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-accent-400 focus:outline-none">
+                </div>
+
+                <div>
+                    <label for="cand-email" class="block text-xs font-medium text-slate-300 mb-1.5">E-mail</label>
+                    <input id="cand-email" name="cand_email" type="email" required placeholder="voce@exemplo.com"
+                        class="w-full rounded-xl border border-slate-800 bg-surface-900 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-accent-400 focus:outline-none">
+                </div>
+
+                <div>
+                    <label for="cand-area" class="block text-xs font-medium text-slate-300 mb-1.5">Principal área de
+                        atuação</label>
+                    <select id="cand-area" name="cand_area" required
+                        class="w-full rounded-xl border border-slate-800 bg-surface-900 px-3.5 py-2.5 text-sm text-white focus:border-accent-400 focus:outline-none">
+                        <option value="Tech & Dados">Tech &amp; Dados</option>
+                        <option value="Liderança & Gestão">Liderança &amp; Gestão</option>
+                        <option value="Comercial B2B">Comercial B2B</option>
+                        <option value="Indústria & Operações">Indústria &amp; Operações</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="cand-linkedin" class="block text-xs font-medium text-slate-300 mb-1.5">Perfil do
+                        LinkedIn ou portfólio</label>
+                    <input id="cand-linkedin" name="cand_linkedin" type="url" required
+                        placeholder="https://www.linkedin.com/in/seu-perfil"
+                        class="w-full rounded-xl border border-slate-800 bg-surface-900 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-accent-400 focus:outline-none">
+                </div>
+
+                <!-- Botão de Política fora do <label> para não alternar o checkbox por engano -->
+                <div class="flex items-start gap-2.5 text-xs text-slate-400">
+                    <input id="cand-lgpd" type="checkbox" required
+                        class="mt-0.5 rounded border-slate-700 bg-surface-900 text-accent-400 focus:ring-accent-400 shrink-0">
+                    <p class="leading-relaxed">
+                        <label for="cand-lgpd" class="cursor-pointer">
+                            Concordo com o tratamento simulado destas informações para fins de demonstração e entendo as
+                            diretrizes da
+                        </label>
+                        <button type="button" data-open-dialog="modal-lgpd"
+                            class="text-accent-300 hover:text-accent-200 underline underline-offset-2 ml-0.5">Política
+                            de Privacidade</button>.
+                    </p>
+                </div>
+
+                <button type="submit"
+                    class="w-full bg-accent-400 hover:bg-accent-300 text-surface-950 font-semibold text-sm py-3 rounded-full transition-colors">
+                    Registrar perfil (simulação)
+                </button>
+            </form>
+
+            <div id="candidate-feedback" class="hidden mt-6 text-center py-6 space-y-3">
+                <div class="w-12 h-12 rounded-full bg-emerald-400/15 border border-emerald-400/30 text-emerald-300 flex items-center justify-center mx-auto"
+                    aria-hidden="true">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                </div>
+                <p class="font-display font-bold text-lg text-white">Perfil recebido, <span
+                        data-candidate-name>profissional</span>!</p>
+                <p class="text-xs text-slate-400 max-w-sm mx-auto leading-relaxed">
+                    Como esta é uma página demonstrativa, nenhum dado real foi armazenado ou enviado para servidores
+                    externos.
+                </p>
+                <button type="button" data-close-dialog
+                    class="mt-2 inline-flex items-center justify-center border border-slate-700 bg-surface-900 text-slate-200 text-xs font-medium px-5 py-2.5 rounded-full hover:border-accent-400/50">
+                    Fechar
+                </button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- MODAL 2: POLÍTICA DE PRIVACIDADE & LGPD -->
+    <dialog id="modal-lgpd" aria-labelledby="modal-lgpd-titulo"
+        class="w-[calc(100%-2rem)] max-w-xl rounded-3xl border border-slate-800 bg-surface-950 text-slate-100 p-0 shadow-2xl shadow-black/70">
+        <div class="p-6 sm:p-7 max-h-[85vh] overflow-y-auto">
+            <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-800/80">
+                <div>
+                    <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-emerald-300">Transparência &amp;
+                        Dados</span>
+                    <h2 id="modal-lgpd-titulo" class="font-display text-xl font-bold text-white mt-1">Política de
+                        Privacidade &amp; LGPD</h2>
+                </div>
+                <button type="button" data-close-dialog aria-label="Fechar janela"
+                    class="w-8 h-8 rounded-full border border-slate-800 bg-surface-900 flex items-center justify-center text-slate-400 hover:text-white shrink-0">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="mt-5 space-y-4 text-sm text-slate-300 leading-relaxed">
+                <p
+                    class="text-xs font-mono text-accent-300 bg-accent-400/10 border border-accent-400/20 rounded-xl px-3.5 py-2.5">
+                    Aviso: esta é uma página demonstrativa de portfólio. Nenhum dado informado nos formulários é salvo
+                    ou compartilhado com terceiros.
+                </p>
+
+                <div>
+                    <h3 class="font-display font-semibold text-white text-sm mb-1">1. Finalidade do uso de dados</h3>
+                    <p class="text-xs text-slate-400">Em operação real, currículos, perfis profissionais e informações
+                        de contato seriam tratados exclusivamente para processos seletivos, alinhamento de vagas e
+                        retorno aos participantes.</p>
+                </div>
+
+                <div>
+                    <h3 class="font-display font-semibold text-white text-sm mb-1">2. Uso responsável de inteligência
+                        artificial</h3>
+                    <p class="text-xs text-slate-400">Ferramentas de apoio analítico servem apenas para sinalizar
+                        inconsistências em histórico profissional ou aderência a requisitos da vaga. Decisões de avanço
+                        ou reprovação exigem sempre avaliação humana qualificada.</p>
+                </div>
+
+                <div>
+                    <h3 class="font-display font-semibold text-white text-sm mb-1">3. Direitos do titular (Lei nº
+                        13.709/2018)</h3>
+                    <p class="text-xs text-slate-400">Titulares podem solicitar confirmação de tratamento, acesso,
+                        correção ou exclusão de seus dados a qualquer momento pelo canal oficial do encarregado de dados
+                        (DPO) da consultoria.</p>
+                </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-800/80 flex justify-end">
+                <button type="button" data-close-dialog
+                    class="bg-accent-400 hover:bg-accent-300 text-surface-950 font-semibold text-xs px-5 py-2.5 rounded-full transition-colors">
+                    Entendi
+                </button>
+            </div>
+        </div>
+    </dialog>
+
+    <script src="./script.js" defer></script>
+</body>
 
 </html>
